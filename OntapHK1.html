@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng Ôn Tập Tin học & Công nghệ - Tiểu học An Hòa</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts (Quicksand thân thiện với học sinh tiểu học) -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Font Awesome cho các icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 45%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+        /* Hiệu ứng nổi nhẹ cho thẻ lớp học */
+        .grade-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .grade-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(59, 130, 246, 0.25);
+        }
+        /* Hiệu ứng cho nút chọn môn */
+        .subject-btn {
+            transition: all 0.2s ease;
+        }
+        .subject-btn:hover {
+            transform: scale(1.02);
+        }
+        .subject-btn:active {
+            transform: scale(0.98);
+        }
+        /* Hiệu ứng mây trôi / bồng bềnh nhẹ */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        /* Nền chấm bi mờ trang trí */
+        .bg-dots {
+            background-image: radial-gradient(#93c5fd 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        /* Hiệu ứng chuyển bước mượt mà */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-700 flex flex-col min-h-screen bg-dots">
+
+    <!-- Thanh tiêu đề trên cùng (Header) -->
+    <header class="w-full bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-20 border-b border-blue-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-md text-xl">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <div class="font-bold text-blue-700 text-base sm:text-lg leading-tight">Trường Tiểu học An Hòa</div>
+                    <div class="text-xs font-semibold text-slate-500">Học kì 1 • Năm học 2026 - 2027</div>
+                </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-1.5 rounded-full text-sm font-bold border border-blue-200">
+                <i class="fa-solid fa-star text-yellow-400"></i>
+                Chúc các em học tốt!
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+        <!-- Banner chào mừng gọn gàng hơn -->
+        <section class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+            <div class="absolute -bottom-10 -left-10 w-44 h-44 bg-yellow-300/20 rounded-full blur-2xl"></div>
+
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-5">
+                <div class="text-center md:text-left space-y-2 max-w-xl">
+                    <span class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1 rounded-full text-sm font-bold">
+                        <i class="fa-solid fa-rocket text-yellow-300"></i> Ôn Tập Học Kì 1
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-bold leading-tight">
+                        Tin Học &amp; Công Nghệ
+                    </h1>
+                    <p id="hero-subtitle" class="text-blue-100 text-base sm:text-lg font-medium">
+                        Bước 1: Em hãy bấm chọn đúng <strong>KHỐI LỚP</strong> của mình bên dưới nhé!
+                    </p>
+                </div>
+
+                <!-- Hình minh họa SVG máy tính nhỏ gọn -->
+                <div class="w-36 sm:w-44 shrink-0 animate-float">
+                    <svg viewBox="0 0 240 190" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-xl">
+                        <ellipse cx="120" cy="168" rx="95" ry="12" fill="rgba(0,0,0,0.12)"/>
+                        <rect x="35" y="25" width="170" height="115" rx="16" fill="#FFFFFF"/>
+                        <rect x="47" y="37" width="146" height="82" rx="10" fill="#DBEAFE"/>
+                        <rect x="62" y="52" width="60" height="12" rx="6" fill="#3B82F6"/>
+                        <rect x="62" y="72" width="116" height="8" rx="4" fill="#93C5FD"/>
+                        <rect x="62" y="86" width="90" height="8" rx="4" fill="#93C5FD"/>
+                        <circle cx="158" cy="60" r="14" fill="#FBBF24"/>
+                        <path d="M152 60L156 64L165 55" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M102 140H138L146 162H94L102 140Z" fill="#E2E8F0"/>
+                        <rect x="78" y="160" width="84" height="10" rx="5" fill="#CBD5E1"/>
+                        <g transform="translate(182, 10)">
+                            <circle cx="22" cy="22" r="22" fill="#FEF3C7"/>
+                            <path d="M22 10C16.5 10 12 14.5 12 20C12 23.5 13.8 26.5 16.5 28.3V31C16.5 31.8 17.2 32.5 18 32.5H26C26.8 32.5 27.5 31.8 27.5 31V28.3C30.2 26.5 32 23.5 32 20C32 14.5 27.5 10 22 10Z" fill="#F59E0B"/>
+                            <rect x="18" y="34" width="8" height="3" rx="1.5" fill="#B45309"/>
+                        </g>
+                        <path d="M26 52L29.5 59.5L37.5 60.5L31.5 66L33 74L26 70L19 74L20.5 66L14.5 60.5L22.5 59.5L26 52Z" fill="#FDE047"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thanh chỉ dẫn bước (Step Indicator) -->
+        <div class="flex items-center justify-center gap-3 text-sm sm:text-base font-bold">
+            <div id="step-1-pill" class="px-4 py-2 rounded-full bg-blue-600 text-white shadow-md flex items-center gap-2 transition">
+                <span class="w-6 h-6 rounded-full bg-white text-blue-600 flex items-center justify-center text-xs">1</span>
+                Chọn Lớp
+            </div>
+            <i class="fa-solid fa-chevron-right text-slate-300"></i>
+            <div id="step-2-pill" class="px-4 py-2 rounded-full bg-white text-slate-400 border border-slate-200 flex items-center gap-2 transition">
+                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs">2</span>
+                Chọn Môn Học
+            </div>
+        </div>
+
+        <!-- BƯỚC 1: CHỌN KHỐI LỚP (Chỉ hiện 3 nút cực lớn, dễ nhìn) -->
+        <section id="step-grade" class="fade-in grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Nút chọn LỚP 3 -->
+            <button type="button" onclick="selectGrade(3)"
+                class="grade-card bg-white rounded-3xl overflow-hidden border-4 border-emerald-200 hover:border-emerald-400 shadow-lg text-center group focus:outline-none">
+                <div class="bg-gradient-to-br from-emerald-400 to-teal-500 p-8 text-white">
+                    <div class="w-24 h-24 mx-auto bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center mb-4 shadow-inner group-hover:scale-110 transition">
+                        <span class="text-5xl font-bold">3</span>
+                    </div>
+                    <h2 class="text-3xl font-bold tracking-wide">LỚP 3</h2>
+                </div>
+                <div class="p-5 font-bold text-emerald-700 text-lg flex items-center justify-center gap-2">
+                    Em học lớp 3 <i class="fa-solid fa-circle-arrow-right"></i>
+                </div>
+            </button>
+
+            <!-- Nút chọn LỚP 4 -->
+            <button type="button" onclick="selectGrade(4)"
+                class="grade-card bg-white rounded-3xl overflow-hidden border-4 border-blue-200 hover:border-blue-400 shadow-lg text-center group focus:outline-none">
+                <div class="bg-gradient-to-br from-blue-500 to-indigo-600 p-8 text-white">
+                    <div class="w-24 h-24 mx-auto bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center mb-4 shadow-inner group-hover:scale-110 transition">
+                        <span class="text-5xl font-bold">4</span>
+                    </div>
+                    <h2 class="text-3xl font-bold tracking-wide">LỚP 4</h2>
+                </div>
+                <div class="p-5 font-bold text-blue-700 text-lg flex items-center justify-center gap-2">
+                    Em học lớp 4 <i class="fa-solid fa-circle-arrow-right"></i>
+                </div>
+            </button>
+
+            <!-- Nút chọn LỚP 5 -->
+            <button type="button" onclick="selectGrade(5)"
+                class="grade-card bg-white rounded-3xl overflow-hidden border-4 border-purple-200 hover:border-purple-400 shadow-lg text-center group focus:outline-none">
+                <div class="bg-gradient-to-br from-purple-500 to-pink-500 p-8 text-white">
+                    <div class="w-24 h-24 mx-auto bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center mb-4 shadow-inner group-hover:scale-110 transition">
+                        <span class="text-5xl font-bold">5</span>
+                    </div>
+                    <h2 class="text-3xl font-bold tracking-wide">LỚP 5</h2>
+                </div>
+                <div class="p-5 font-bold text-purple-700 text-lg flex items-center justify-center gap-2">
+                    Em học lớp 5 <i class="fa-solid fa-circle-arrow-right"></i>
+                </div>
+            </button>
+        </section>
+
+        <!-- BƯỚC 2: CHỌN MÔN HỌC (Chỉ hiện sau khi học sinh đã chọn lớp) -->
+        <section id="step-subject" class="hidden fade-in max-w-3xl mx-auto space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3">
+                    <span id="selected-grade-badge" class="px-4 py-1.5 rounded-full text-white font-bold text-lg bg-blue-600">
+                        LỚP 4
+                    </span>
+                    <span class="text-slate-600 font-bold text-base sm:text-lg">Em muốn làm bài môn nào?</span>
+                </div>
+                <button type="button" onclick="backToGrades()"
+                    class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Chọn lại lớp khác
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Nút Môn Tin học (sẽ tự động cập nhật link theo lớp) -->
+                <a id="link-tinhoc" href="#"
+                   class="subject-btn bg-white border-4 border-blue-200 hover:border-blue-500 rounded-3xl p-8 shadow-lg text-center flex flex-col items-center gap-4">
+                    <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center text-5xl shadow-md">
+                        <i class="fa-solid fa-computer"></i>
+                    </div>
+                    <div>
+                        <h3 id="title-tinhoc" class="text-2xl font-bold text-blue-700">Môn Tin học</h3>
+                        <p class="text-slate-500 font-semibold mt-1">Bấm vào đây để làm bài</p>
+                    </div>
+                    <span class="mt-2 w-full bg-blue-600 text-white font-bold py-3 rounded-2xl flex items-center justify-center gap-2">
+                        Bắt đầu làm bài <i class="fa-solid fa-play"></i>
+                    </span>
+                </a>
+
+                <!-- Nút Môn Công nghệ (sẽ tự động cập nhật link theo lớp) -->
+                <a id="link-congnghe" href="#"
+                   class="subject-btn bg-white border-4 border-amber-200 hover:border-amber-500 rounded-3xl p-8 shadow-lg text-center flex flex-col items-center gap-4">
+                    <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center text-5xl shadow-md">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div>
+                        <h3 id="title-congnghe" class="text-2xl font-bold text-orange-600">Môn Công nghệ</h3>
+                        <p class="text-slate-500 font-semibold mt-1">Bấm vào đây để làm bài</p>
+                    </div>
+                    <span class="mt-2 w-full bg-orange-500 text-white font-bold py-3 rounded-2xl flex items-center justify-center gap-2">
+                        Bắt đầu làm bài <i class="fa-solid fa-play"></i>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Lời nhắn hướng dẫn nhanh cho học sinh -->
+        <section class="bg-white/90 rounded-2xl p-5 border-2 border-dashed border-blue-200 shadow-sm text-center max-w-3xl mx-auto">
+            <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-circle-info text-blue-500"></i> Lưu ý nhỏ
+            </h3>
+            <p class="text-slate-600 mt-1 text-sm sm:text-base">
+                Khi vào bài làm, các em nhớ nhập đúng <strong>Họ và tên</strong> và <strong>Lớp</strong> của mình để thầy cô nhận được kết quả nhé!
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Chân trang (Footer) -->
+    <footer class="w-full bg-white/70 border-t border-blue-100 py-5 text-center text-sm text-slate-500 font-semibold mt-auto">
+        <p>© 2026 Trường Tiểu học An Hòa • Cổng Ôn Tập Tin học &amp; Công nghệ</p>
+    </footer>
+
+    <script>
+        // Cấu hình đường dẫn và màu sắc cho từng khối lớp
+        const gradeConfig = {
+            3: {
+                label: 'LỚP 3',
+                colorClass: 'bg-emerald-500',
+                tinHoc: 'OnTap/HK1_TH3.html',
+                congNghe: 'OnTap/HK1_CN3.html'
+            },
+            4: {
+                label: 'LỚP 4',
+                colorClass: 'bg-blue-600',
+                tinHoc: 'OnTap/HK1_TH4.html',
+                congNghe: 'OnTap/HK1_CN4.html'
+            },
+            5: {
+                label: 'LỚP 5',
+                colorClass: 'bg-purple-600',
+                tinHoc: 'OnTap/HK1_TH5.html',
+                congNghe: 'OnTap/HK1_CN5.html'
+            }
+        };
+
+        const stepGrade = document.getElementById('step-grade');
+        const stepSubject = document.getElementById('step-subject');
+        const step1Pill = document.getElementById('step-1-pill');
+        const step2Pill = document.getElementById('step-2-pill');
+        const heroSubtitle = document.getElementById('hero-subtitle');
+
+        // Chuyển sang Bước 2 khi học sinh chọn lớp
+        function selectGrade(grade) {
+            const cfg = gradeConfig[grade];
+            if (!cfg) return;
+
+            document.getElementById('selected-grade-badge').textContent = cfg.label;
+            document.getElementById('selected-grade-badge').className = `px-4 py-1.5 rounded-full text-white font-bold text-lg ${cfg.colorClass}`;
+
+            document.getElementById('title-tinhoc').textContent = `Tin học ${cfg.label}`;
+            document.getElementById('title-congnghe').textContent = `Công nghệ ${cfg.label}`;
+            document.getElementById('link-tinhoc').href = cfg.tinHoc;
+            document.getElementById('link-congnghe').href = cfg.congNghe;
+
+            stepGrade.classList.add('hidden');
+            stepSubject.classList.remove('hidden');
+
+            // Cập nhật thanh chỉ dẫn bước
+            heroSubtitle.innerHTML = `Bước 2: Em đang chọn <strong>${cfg.label}</strong>. Hãy bấm vào <strong>môn học</strong> bên dưới nhé!`;
+            step1Pill.className = 'px-4 py-2 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center gap-2 transition';
+            step1Pill.innerHTML = '<i class="fa-solid fa-check"></i> Đã chọn ' + cfg.label;
+
+            step2Pill.className = 'px-4 py-2 rounded-full bg-blue-600 text-white shadow-md flex items-center gap-2 transition';
+            step2Pill.innerHTML = '<span class="w-6 h-6 rounded-full bg-white text-blue-600 flex items-center justify-center text-xs">2</span> Chọn Môn Học';
+        }
+
+        // Quay lại Bước 1 để chọn lớp khác
+        function backToGrades() {
+            stepSubject.classList.add('hidden');
+            stepGrade.classList.remove('hidden');
+
+            heroSubtitle.innerHTML = 'Bước 1: Em hãy bấm chọn đúng <strong>KHỐI LỚP</strong> của mình bên dưới nhé!';
+            step1Pill.className = 'px-4 py-2 rounded-full bg-blue-600 text-white shadow-md flex items-center gap-2 transition';
+            step1Pill.innerHTML = '<span class="w-6 h-6 rounded-full bg-white text-blue-600 flex items-center justify-center text-xs">1</span> Chọn Lớp';
+
+            step2Pill.className = 'px-4 py-2 rounded-full bg-white text-slate-400 border border-slate-200 flex items-center gap-2 transition';
+            step2Pill.innerHTML = '<span class="w-6 h-6 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs">2</span> Chọn Môn Học';
+        }
+    </script>
+
+</body>
+</html>

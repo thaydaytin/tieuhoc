@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Công Nghệ Lớp 5</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts (Quicksand thân thiện với học sinh tiểu học) -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Font Awesome cho các icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6">
+
+    <!-- Container chính -->
+    <div class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-white">
+        
+        <!-- Header chung -->
+        <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-5 text-white text-center relative">
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-wide flex items-center justify-center gap-2">
+                <i class="fa-solid fa-graduation-cap text-yellow-300"></i>
+                ÔN TẬP CÔNG NGHỆ 5
+            </h1>
+            <p class="text-blue-100 text-sm sm:text-base mt-1 font-medium">Trường Tiểu học An Hòa • Học kì 1</p>
+        </div>
+
+        <!-- Nội dung ứng dụng -->
+        <div class="p-5 sm:p-8">
+
+            <!-- MÀN HÌNH 1: BẮT ĐẦU (NHẬP TÊN & LỚP) -->
+            <div id="start-screen" class="fade-in text-center space-y-6">
+                <div class="w-24 h-24 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto text-5xl shadow-inner">
+                    <i class="fa-solid fa-user-pen"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Chào mừng em đến với bài ôn tập!</h2>
+                    <p class="text-slate-500 mt-2">Hãy nhập họ tên và lớp của mình để bắt đầu làm bài nhé. Bài gồm <span class="font-bold text-blue-600">30 câu trắc nghiệm</span> và <span class="font-bold text-indigo-600">6 câu tự luận</span>.</p>
+                </div>
+
+                <form id="start-form" class="space-y-4 text-left max-w-md mx-auto">
+                    <div>
+                        <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1">
+                            <i class="fa-solid fa-child text-blue-500 mr-1"></i> Họ và tên của em:
+                        </label>
+                        <input type="text" id="student-name" required placeholder="Ví dụ: Nguyễn Văn A"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-slate-700 font-semibold">
+                    </div>
+                    <div>
+                        <label for="student-class" class="block text-sm font-bold text-slate-700 mb-1">
+                            <i class="fa-solid fa-chalkboard-user text-indigo-500 mr-1"></i> Lớp:
+                        </label>
+                        <input type="text" id="student-class" required placeholder="Ví dụ: 5A1"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-slate-700 font-semibold">
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold text-lg py-3.5 rounded-xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-2 mt-4">
+                        <i class="fa-solid fa-play"></i> BẮT ĐẦU LÀM BÀI
+                    </button>
+                </form>
+            </div>
+
+            <!-- MÀN HÌNH 2: LÀM BÀI -->
+            <div id="quiz-screen" class="hidden space-y-5">
+                <!-- Thanh thông tin & tiến độ -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span id="question-badge" class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs uppercase tracking-wider">Trắc nghiệm</span>
+                        <span id="progress-text">Câu 1 / 36</span>
+                    </div>
+                    <div class="text-emerald-600 flex items-center gap-1">
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        Điểm hiện tại: <span id="current-score">0</span>
+                    </div>
+                </div>
+
+                <!-- Thanh tiến trình (Progress Bar) -->
+                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-indigo-500 h-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Khung hiển thị câu hỏi -->
+                <div id="question-container" class="fade-in space-y-5">
+                    <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed whitespace-pre-line">
+                        Nội dung câu hỏi...
+                    </h3>
+
+                    <!-- Khu vực đáp án Trắc nghiệm -->
+                    <div id="mc-options" class="grid grid-cols-1 gap-3"></div>
+
+                    <!-- Khu vực nhập câu trả lời Tự luận -->
+                    <div id="essay-area" class="hidden space-y-3">
+                        <textarea id="essay-input" rows="4" placeholder="Em hãy nhập câu trả lời của mình vào đây..."
+                            class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition text-slate-700 font-medium resize-y"></textarea>
+                    </div>
+                </div>
+
+                <!-- Khu vực phản hồi (Đúng/Sai hoặc Gợi ý tự luận) -->
+                <div id="feedback-box" class="hidden p-4 rounded-xl border-2 text-sm sm:text-base font-medium fade-in">
+                    <div id="feedback-title" class="font-bold text-lg mb-1 flex items-center gap-2"></div>
+                    <div id="feedback-content" class="leading-relaxed"></div>
+                </div>
+
+                <!-- Các nút điều khiển -->
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button id="confirm-btn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold px-8 py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check"></i> Xác nhận
+                    </button>
+                    <button id="next-btn" class="hidden w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        Câu tiếp theo <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MÀN HÌNH 3: KẾT QUẢ -->
+            <div id="result-screen" class="hidden fade-in text-center space-y-6">
+                <div class="w-24 h-24 bg-yellow-100 text-yellow-500 rounded-full flex items-center justify-center mx-auto text-5xl shadow-inner">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Chúc mừng em đã hoàn thành!</h2>
+                    <p id="result-student-info" class="text-slate-600 font-semibold mt-1 text-lg"></p>
+                </div>
+
+                <!-- Thẻ điểm số -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-2xl p-6 max-w-sm mx-auto space-y-2 shadow-sm">
+                    <p class="text-slate-600 font-bold uppercase text-sm tracking-wider">Điểm phần trắc nghiệm</p>
+                    <div class="text-5xl font-bold text-blue-600">
+                        <span id="final-score">0</span><span class="text-2xl text-slate-400"> / 30</span>
+                    </div>
+                    <p class="text-sm text-indigo-600 font-medium pt-1">
+                        <i class="fa-solid fa-clock"></i> các câu tự luận đã lưu (Chờ giáo viên chấm)
+                    </p>
+                </div>
+
+                <!-- Trạng thái gửi Google Sheet -->
+                <div id="sheet-status" class="text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-2 bg-slate-100 text-slate-600">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Đang gửi kết quả cho giáo viên...
+                </div>
+
+                <div class="pt-2">
+                    <button id="restart-btn" class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-xl shadow-lg transform transition active:scale-95 inline-flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Làm lại bài ôn tập
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /**
+         * CẤU HÌNH GOOGLE SHEET WEB APP URL
+         * Thay đường dẫn bên dưới bằng URL Web App sau khi bạn triển khai Google Apps Script
+         */
+        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwlZYXU7aO9NsTbbCkP58Ktry3owivpFI4YtgZhs36aP5Le3VMzVgUBAxJFdqVUBRfw/exec";
+
+       // DỮ LIỆU CÂU TRẮC NGHIỆM (Đã bỏ nhãn Mức - Bài, sửa lỗi chính tả)
+		const mcQuestionsData = [
+			{ q: "Công nghệ có vai trò như thế nào đối với đời sống con người?", options: ["Làm công việc chậm hơn.", "Giúp cuộc sống tiện nghi hơn.", "Làm môi trường ô nhiễm hơn.", "Làm cho con người vất vả hơn."], answer: 1 },
+			{ q: "Sản phẩm công nghệ giúp ích gì trong hoạt động học tập và sinh hoạt hằng ngày?", options: ["Làm giảm sự tiện lợi khi làm việc.", "Gây khó khăn khi trao đổi thông tin.", "Hỗ trợ giao tiếp, học tập nhanh chóng.", "Làm hỏng các đồ dùng xung quanh."], answer: 2 },
+			{ q: "Trong học tập và sinh hoạt hằng ngày, thiết bị nào thể hiện rõ vai trò hỗ trợ giao tiếp, học tập nhanh chóng?", options: ["Tủ lạnh.", "Điện thoại thông minh.", "Ti vi.", "Máy điều hòa."], answer: 1 },
+			{ q: "Tủ lạnh giúp giữ thực phẩm tươi lâu; máy giặt giúp giặt quần áo nhàn hơn thuộc vai trò nào của công nghệ?", options: ["Đáp ứng nhu cầu đi lại của con người.", "Thay thế hoàn toàn con người.", "Hỗ trợ giao tiếp, học tập.", "Phục vụ đời sống gia đình."], answer: 3 },
+			{ q: "Để sử dụng các sản phẩm công nghệ trong gia đình đạt hiệu quả và an toàn, em cần làm gì?", options: ["Chỉ việc dùng, không quan tâm.", "Bật suốt ngày dù không dùng.", "Dùng đúng cách, giữ gìn cẩn thận.", "Tự ý tháo rời để tìm hiểu bộ phận bên trong."], answer: 2 },
+			{ q: "Ở lớp học, khi các bạn ra về mà quạt trần và đèn bảng vẫn bật sáng, em nên hành động như thế nào để vừa tiết kiệm điện vừa giữ an toàn?", options: ["Bật thêm máy chiếu cho sáng lớp.", "Tắt bớt thiết bị không dùng hoặc báo cô giáo.", "Để nguyên vì không phải việc của mình.", "Dùng vật cứng gõ vào công tắc điện để tắt."], answer: 1 },
+			{ q: "Nhà sáng chế là người như thế nào?", options: ["Người bán các sản phẩm công nghệ.", "Người tạo ra ý tưởng, giải pháp mới.", "Người thợ sửa chữa các thiết bị hỏng.", "Người phá hỏng đồ dùng cũ."], answer: 1 },
+			{ q: "Ai là người sáng chế ra bóng đèn sợi đốt?", options: ["Gra-ham Beo.", "Giêm Oát.", "Tô-mát Ê-đi-xơn.", "Các Ben."], answer: 2 },
+			{ q: "Tinh thần tìm tòi, sáng tạo của nhà sáng chế giúp ích gì cho xã hội?", options: ["Làm chậm sự phát triển chung.", "Gây khó khăn cho người dùng.", "Tăng lãng phí tài nguyên.", "Tạo ra sản phẩm hữu ích hơn."], answer: 3 },
+			{ q: "Khi nhận thấy một đồ dùng còn bất tiện trong sinh hoạt, nhà sáng chế thường làm gì?", options: ["Ngừng sử dụng đồ dùng đó.", "Tìm cách cải tiến cho phù hợp.", "Mua đồ dùng khác thay thế.", "Làm hỏng thêm đồ dùng đó."], answer: 1 },
+			{ q: "Sắp xếp đúng hướng hình thành một ý tưởng sáng chế: (1) Quan sát thực tế; (2) Nhận ra vấn đề/nhu cầu; (3) Đề xuất giải pháp cải tiến.", options: ["(2) – (1) – (3)", "(3) – (2) – (1)", "(1) – (2) – (3)", "(1) – (3) – (2)"], answer: 2 },
+			{ q: "Khi thấy bàn học của nhóm dễ bị rơi bút thước xuống sàn, em muốn đề xuất một cải tiến nhỏ. Việc đầu tiên em nên làm là gì?", options: ["Quan sát chỗ rơi và tìm cách ngăn phù hợp.", "Mua thật nhiều bút và thước.", "Chê bai các bạn cùng nhóm không cẩn thận.", "Bỏ qua và để bút rơi tiếp."], answer: 0 },
+			{ q: "Thiết kế sản phẩm có ý nghĩa gì trước khi làm sản phẩm?", options: ["Làm xong mới nghĩ cách sử dụng.", "Xác định ý tưởng, hình dáng, cấu tạo.", "Để bỏ qua việc chọn vật liệu dùng.", "Không cần quan tâm chức năng."], answer: 1 },
+			{ q: "Khi tìm hiểu thiết kế của một sản phẩm, em cần chú ý đến yếu tố nào?", options: ["Giá bán cao hay thấp nhất.", "Màu sắc và tên của sản phẩm.", "Chức năng, vật liệu, hình dáng.", "Tên của cửa hàng sẽ bán nó."], answer: 2 },
+			{ q: "Một sản phẩm được thiết kế tốt cần đáp ứng điều gì?", options: ["Dễ sử dụng nhưng nhanh hư hỏng.", "Phức tạp, khó sử dụng.", "Cồng kềnh nhưng không có ích.", "Phù hợp mục đích và an toàn."], answer: 3 },
+			{ q: "Một bản thiết kế rõ ràng giúp ích gì khi thực hiện sản phẩm?", options: ["Làm ra sản phẩm nhanh mà không cần chuẩn bị dụng cụ.", "Dễ hình dung và làm đúng yêu cầu của sản phẩm.", "Làm sản phẩm mất cân đối hơn.", "Giúp che giấu các lỗi sai của sản phẩm khi thiết kế."], answer: 1 },
+			{ q: "Khi xem bản thiết kế một chiếc hộp đựng bút cho học sinh tiểu học, tiêu chí nào quan trọng nhất?", options: ["Quá sắc nhọn, khó cầm nắm.", "Nặng nề, khó di chuyển.", "An toàn, vừa tầm, dễ sử dụng.", "Không có ngăn chia rõ ràng."], answer: 2 },
+			{ q: "Trong quy trình thiết kế sản phẩm, việc phác thảo ý tưởng và lựa chọn vật liệu nhằm mục đích gì?", options: ["Làm tốn thêm nhiều thời gian.", "Chuẩn bị làm sản phẩm đúng hướng.", "Bỏ qua bước kiểm tra sau này.", "Tránh đánh giá chất lượng."], answer: 1 },
+			{ q: "Sắp xếp đúng thứ tự các bước chính khi thiết kế và làm sản phẩm: (1) Xác định yêu cầu, ý tưởng; (2) Làm sản phẩm mẫu, kiểm tra và đánh giá sản phẩm; (3) Phác thảo và chọn vật liệu.", options: ["(2) – (1) – (3)", "(3) – (2) – (1)", "(1) – (2) – (3)", "(1) – (3) – (2)"], answer: 3 },
+			{ q: "Sau khi làm xong mô hình hoặc sản phẩm, phiếu đánh giá sản phẩm dùng để làm gì?", options: ["Để nhận xét bản vẽ phác thảo.", "Tính toán số tiền để làm sản phẩm.", "Đối chiếu tiêu chí và hoàn thiện.", "Đánh dấu vật liệu thay thế."], answer: 2 },
+			{ q: "Tiêu chí đánh giá sản phẩm sau khi thiết kế thường hướng tới điều gì?", options: ["Độ đẹp của bản vẽ phác thảo.", "Độ chắc chắn, tính thẩm mỹ, chức năng.", "Việc bỏ qua các yêu cầu ban đầu về sản phẩm.", "Giá thành của sản phẩm."], answer: 1 },
+			{ q: "Khi làm xong mô hình sản phẩm mẫu nhưng chưa đạt yêu cầu, em nên xử lí thế nào?", options: ["Khẳng định mô hình đã hoàn hảo và không làm nữa.", "Vứt bỏ ngay sản phẩm đã làm.", "Làm sản phẩm khác.", "Gia cố, chỉnh sửa cho chắc chắn hơn để đạt yêu cầu."], answer: 3 },
+			{ q: "Tác dụng phổ biến của điện thoại trong đời sống hằng ngày là gì?", options: ["Làm mát không khí trong phòng.", "Liên lạc, trao đổi thông tin.", "Nấu chín thức ăn hằng ngày.", "Chiếu sáng khi cúp điện."], answer: 1 },
+			{ q: "Vì sao chúng ta không nên sử dụng điện thoại liên tục quá lâu trong ngày?", options: ["Giúp mắt sáng khỏe hơn mỗi ngày.", "Làm tiết kiệm pin cho thiết bị.", "Dễ mỏi mắt và ảnh hưởng sức khỏe.", "Giúp tăng thời gian ngủ ngon."], answer: 2 },
+			{ q: "Khi gọi điện thoại hoặc nhắn tin cho thầy cô, người lớn, em cần thể hiện thái độ nào?", options: ["Nói to và cộc lốc.", "Gọi liên tục lúc đêm muộn.", "Nói trống không, cúp máy đột ngột.", "Lịch sự, rõ ràng và lễ phép."], answer: 3 },
+			{ q: "Để bảo vệ an toàn khi sử dụng điện thoại, em cần lưu ý điều gì?", options: ["Dùng tay ướt cắm vào ổ điện.", "Không dùng khi đang sạc pin.", "Chia sẻ mật khẩu cá nhân bừa bãi.", "Mở liên kết lạ không rõ nguồn."], answer: 1 },
+			{ q: "Đang làm bài tập về nhà mà điện thoại có thông báo trò chơi mới, cách xử lí hợp lí của em là gì?", options: ["Tắt thông báo và chơi cùng bạn.", "Tắt thông báo, tập trung làm xong bài.", "Tăng âm lượng tối đa làm ồn cả nhà.", "Mang điện thoại sang nơi khác để chơi."], answer: 1 },
+			{ q: "Nếu nhận được cuộc gọi hoặc tin nhắn từ người lạ yêu cầu cung cấp thông tin cá nhân, em nên làm gì?", options: ["Làm theo ngay mọi yêu cầu đưa ra.", "Gửi kèm địa chỉ nhà và trường học.", "Cung cấp thông tin cá nhân của bố mẹ để họ liên lạc.", "Không cung cấp và báo người lớn."], answer: 3 },
+			{ q: "Tác dụng chính của tủ lạnh trong gia đình là gì?", options: ["Làm mát phòng ở.", "Bảo quản thực phẩm tươi, lâu hỏng.", "Làm khô quần áo sau khi giặt.", "Chiếu sáng bàn học ban đêm."], answer: 1 },
+			{ q: "Việc làm nào sau đây giúp tiết kiệm điện khi sử dụng tủ lạnh?", options: ["Mở cửa tủ thật lâu để cho mát.", "Cho thức ăn còn đang nóng bốc hơi.", "Đóng kín cửa tủ ngay sau khi lấy đồ.", "Chèn đồ làm cửa tủ không khít."], answer: 2 },
+			{ q: "Khi cất thực phẩm vào tủ lạnh, em cần chú ý điều gì để giữ vệ sinh và an toàn?", options: ["Để thực phẩm sống lẫn đồ chín bừa bãi.", "Đậy kín hoặc gói gọn thực phẩm.", "Bỏ thức ăn ôi thiu vào tủ lạnh.", "Không phân loại thực phẩm trước khi cất."], answer: 1 },
+			{ q: "Mở tủ lạnh thấy cửa đóng chưa khít và có hộp thức ăn đã có mùi lạ, em nên làm gì?", options: ["Vờ như không biết và bỏ đi.", "Đẩy mạnh làm hỏng bản lề tủ.", "Tự sửa chữa cánh cửa tủ lạnh.", "Báo người lớn, sắp xếp và đóng khít cửa."], answer: 3 },
+			{ q: "Khi lau chùi hoặc vệ sinh tủ lạnh cùng người lớn, cần đảm bảo điều gì?", options: ["Xịt nước trực tiếp vào tủ lạnh đang chạy.", "An toàn điện và giữ vệ sinh sạch sẽ.", "Để thức ăn rơi vãi khắp ngăn tủ.", "Dùng vật sắc nhọn để vệ sinh cho sạch tủ."], answer: 1 },
+			{ q: "Khi chuẩn bị cất nồi canh vừa nấu xong còn nóng vào tủ lạnh, em nên làm gì?", options: ["Cho ngay nồi còn nóng vào ngăn mát.", "Để mở cửa tủ chờ thức ăn tự nguội.", "Đợi thức ăn nguội bớt rồi mới cất.", "Cho ngay nồi còn nóng vào ngăn đá."], answer: 2 }
+		];
+
+		// DỮ LIỆU 6 CÂU TỰ LUẬN (Đã bỏ nhãn Mức - Bài, sửa lỗi chính tả)
+		const essayQuestionsData = [
+			{ q: "Em hãy nêu các mặt trái khi sử dụng công nghệ.", suggestion: "Phụ thuộc vào công nghệ; giảm tư duy sáng tạo; ô nhiễm không khí, tiếng ồn; giảm giao tiếp trực tiếp; ảnh hưởng sức khỏe nếu dùng sai cách; nguy cơ mất an toàn thông tin." },
+			{ q: "Quy trình sản xuất giấy có khâu ngâm hóa chất và thải ra nước thải chưa qua xử lí ra môi trường, việc làm này sẽ gây ra tác hại gì cho môi trường và con người?", suggestion: "Nước thải chưa qua xử lí làm ô nhiễm đất, nguồn nước, không khí; ảnh hưởng xấu đến sức khỏe con người." },
+			{ q: "Thiết kế sản phẩm là gì? Hãy kể ra các công việc chính của thiết kế.", suggestion: "Thiết kế sản phẩm là bước xác định ý tưởng, hình dáng, cấu tạo, vật liệu, chức năng... trước khi làm sản phẩm.\nCác công việc chính: hình thành ý tưởng; phác thảo và lựa chọn vật liệu, dụng cụ; làm sản phẩm mẫu; đánh giá và hoàn thiện sản phẩm." },
+			{ q: "Em hãy sắp xếp và nêu ngắn gọn các bước chính khi thiết kế sản phẩm.", suggestion: "(1) Xác định yêu cầu/ý tưởng; (2) Phác thảo và chọn vật liệu, dụng cụ; (3) Làm sản phẩm mẫu; (4) Kiểm tra, đánh giá và hoàn thiện sản phẩm theo tiêu chí." },
+			{ q: "Em nhỏ trong nhà thường xem điện thoại ở cự li rất gần và kéo dài hàng giờ trước khi đi ngủ. Em sẽ làm gì và khuyên em thế nào?", suggestion: "Nhẹ nhàng nhắc em không xem điện thoại quá gần và quá lâu, đặc biệt trước khi đi ngủ, vì dễ mỏi mắt và ảnh hưởng sức khỏe; chuyển sang hoạt động phù hợp hơn." },
+			{ q: "Trong gia đình, thực phẩm tươi sống và đồ ăn chín cần được bảo quản ra sao khi cất vào tủ lạnh, đồng thời cần lưu ý gì để tiết kiệm điện?", suggestion: "Làm sạch, phân loại riêng thực phẩm sống – đồ chín và bọc/đậy kín trước khi cất; đóng kín cửa tủ ngay, không mở lâu và không cho thức ăn còn nóng vào tủ để tiết kiệm điện." }
+		];
+
+        // Biến trạng thái
+        let studentName = "";
+        let studentClass = "";
+        let allQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let selectedOptionIndex = null;
+        let essayAnswers = [];
+
+        // Các phần tử DOM
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const startForm = document.getElementById('start-form');
+        
+        const questionBadge = document.getElementById('question-badge');
+        const progressText = document.getElementById('progress-text');
+        const progressBar = document.getElementById('progress-bar');
+        const currentScoreEl = document.getElementById('current-score');
+        const questionText = document.getElementById('question-text');
+        const mcOptionsEl = document.getElementById('mc-options');
+        const essayArea = document.getElementById('essay-area');
+        const essayInput = document.getElementById('essay-input');
+        
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackContent = document.getElementById('feedback-content');
+        
+        const confirmBtn = document.getElementById('confirm-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const sheetStatus = document.getElementById('sheet-status');
+
+        // Hàm xáo trộn mảng (Fisher-Yates)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Bắt đầu làm bài
+        startForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            studentName = document.getElementById('student-name').value.trim();
+            studentClass = document.getElementById('student-class').value.trim();
+
+            if (!studentName || !studentClass) return;
+
+            startQuiz();
+        });
+
+        function startQuiz() {
+            // Xáo trộn 30 câu trắc nghiệm, sau đó nối tiếp 6 câu tự luận
+            const shuffledMC = shuffleArray(mcQuestionsData).map(item => ({ ...item, type: 'mc' }));
+            const essays = essayQuestionsData.map(item => ({ ...item, type: 'essay' }));
+            allQuestions = [...shuffledMC, ...essays];
+
+            currentIndex = 0;
+            score = 0;
+            essayAnswers = [];
+            currentScoreEl.textContent = score;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = allQuestions[currentIndex];
+            selectedOptionIndex = null;
+
+            // Reset giao diện
+            feedbackBox.classList.add('hidden');
+            confirmBtn.classList.remove('hidden');
+            confirmBtn.disabled = true;
+            nextBtn.classList.add('hidden');
+            mcOptionsEl.innerHTML = '';
+            essayInput.value = '';
+            essayInput.disabled = false;
+
+            // Cập nhật tiến độ
+            progressText.textContent = `Câu ${currentIndex + 1} / ${allQuestions.length}`;
+            const progressPercent = ((currentIndex) / allQuestions.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            questionText.textContent = q.q;
+
+            if (q.type === 'mc') {
+                questionBadge.textContent = "Trắc nghiệm";
+                questionBadge.className = "bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs uppercase tracking-wider";
+                mcOptionsEl.classList.remove('hidden');
+                essayArea.classList.add('hidden');
+
+                const labels = ['A', 'B', 'C', 'D'];
+                q.options.forEach((optText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50 font-semibold text-slate-700 flex items-start gap-3';
+                    btn.innerHTML = `
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 font-bold flex items-center justify-center shrink-0 border border-slate-200">${labels[idx]}</span>
+                        <span class="pt-1">${optText}</span>
+                    `;
+                    btn.addEventListener('click', () => selectOption(idx, btn));
+                    mcOptionsEl.appendChild(btn);
+                });
+            } else {
+                questionBadge.textContent = "Tự luận";
+                questionBadge.className = "bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs uppercase tracking-wider";
+                mcOptionsEl.classList.add('hidden');
+                essayArea.classList.remove('hidden');
+
+                essayInput.oninput = () => {
+                    confirmBtn.disabled = essayInput.value.trim().length === 0;
+                };
+            }
+        }
+
+        function selectOption(idx, selectedBtn) {
+            selectedOptionIndex = idx;
+            confirmBtn.disabled = false;
+
+            const allBtns = mcOptionsEl.querySelectorAll('button');
+            allBtns.forEach(btn => {
+                btn.classList.remove('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+                const badge = btn.querySelector('span:first-child');
+                badge.classList.remove('bg-blue-500', 'text-white', 'border-blue-500');
+                badge.classList.add('bg-slate-100', 'text-slate-600');
+            });
+
+            selectedBtn.classList.add('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+            const activeBadge = selectedBtn.querySelector('span:first-child');
+            activeBadge.classList.remove('bg-slate-100', 'text-slate-600');
+            activeBadge.classList.add('bg-blue-500', 'text-white', 'border-blue-500');
+        }
+
+        // Xử lý bấm Xác nhận
+        confirmBtn.addEventListener('click', () => {
+            const q = allQuestions[currentIndex];
+            confirmBtn.classList.add('hidden');
+            nextBtn.classList.remove('hidden');
+            nextBtn.innerHTML = currentIndex === allQuestions.length - 1 
+                ? 'Xem kết quả <i class="fa-solid fa-flag-checkered"></i>' 
+                : 'Câu tiếp theo <i class="fa-solid fa-arrow-right"></i>';
+
+            feedbackBox.classList.remove('hidden');
+
+            if (q.type === 'mc') {
+                const allBtns = mcOptionsEl.querySelectorAll('button');
+                allBtns.forEach(btn => btn.disabled = true);
+
+                const labels = ['A', 'B', 'C', 'D'];
+                const isCorrect = selectedOptionIndex === q.answer;
+
+                if (isCorrect) {
+                    score++;
+                    currentScoreEl.textContent = score;
+                    allBtns[selectedOptionIndex].classList.add('border-emerald-500', 'bg-emerald-50');
+                    feedbackBox.className = 'p-4 rounded-xl border-2 border-emerald-200 bg-emerald-50 text-emerald-800 fade-in';
+                    feedbackTitle.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500"></i> Chính xác! Em làm tốt lắm!';
+                    feedbackContent.textContent = `Em đã nhận được 1 điểm.`;
+                } else {
+                    allBtns[selectedOptionIndex].classList.add('border-rose-500', 'bg-rose-50');
+                    allBtns[q.answer].classList.add('border-emerald-500', 'bg-emerald-50');
+                    feedbackBox.className = 'p-4 rounded-xl border-2 border-rose-200 bg-rose-50 text-rose-800 fade-in';
+                    feedbackTitle.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-500"></i> Chưa đúng rồi!';
+                    feedbackContent.innerHTML = `Đáp án đúng là: <strong>${labels[q.answer]}. ${q.options[q.answer]}</strong>. Em ghi nhớ nhé!`;
+                }
+            } else {
+                // Tự luận
+                essayInput.disabled = true;
+                essayAnswers.push({ question: q.q, answer: essayInput.value.trim() });
+
+                feedbackBox.className = 'p-4 rounded-xl border-2 border-amber-200 bg-amber-50 text-amber-900 fade-in';
+                feedbackTitle.innerHTML = '<i class="fa-solid fa-hourglass-half text-amber-600"></i> Đã ghi nhận câu trả lời (Chờ chấm)';
+                feedbackContent.innerHTML = `<div class="mt-2 p-3 bg-white rounded-lg border border-amber-200 text-slate-700 whitespace-pre-line"><strong>Gợi ý đáp án đúng:</strong>\n${q.suggestion}</div>`;
+            }
+        });
+
+        // Chuyển câu tiếp theo hoặc Kết thúc
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < allQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        });
+
+        function finishQuiz() {
+            progressBar.style.width = '100%';
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            document.getElementById('result-student-info').textContent = `Học sinh: ${studentName} • Lớp: ${studentClass}`;
+            document.getElementById('final-score').textContent = score;
+
+            sendDataToGoogleSheet();
+        }
+
+        // Gửi kết quả về Google Sheet
+        function sendDataToGoogleSheet() {
+            if (!GOOGLE_SHEET_URL || GOOGLE_SHEET_URL === "THAY_URL_WEB_APP_CUA_BAN_VAO_DAY") {
+                sheetStatus.className = "text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-2 bg-amber-100 text-amber-700";
+                sheetStatus.innerHTML = '<i class="fa-solid fa-circle-info"></i> Chưa cấu hình URL Google Sheet (xem hướng dẫn).';
+                return;
+            }
+
+            const payload = {
+                name: studentName,
+                className: studentClass,
+                score: score,
+                totalMC: mcQuestionsData.length
+            };
+
+            fetch(GOOGLE_SHEET_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Quan trọng để gửi cross-origin tới Apps Script không bị lỗi CORS
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                sheetStatus.className = "text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-2 bg-emerald-100 text-emerald-700";
+                sheetStatus.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Đã gửi kết quả về Google Sheet thành công!';
+            })
+            .catch(err => {
+                console.error(err);
+                sheetStatus.className = "text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-2 bg-rose-100 text-rose-700";
+                sheetStatus.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Không thể gửi kết quả, vui lòng thử lại sau.';
+            });
+        }
+
+        // Nút làm lại
+        restartBtn.addEventListener('click', () => {
+            startQuiz();
+        });
+    </script>
+</body>
+</html>

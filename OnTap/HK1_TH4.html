@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Tin học Lớp 4</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts (Quicksand thân thiện với học sinh tiểu học) -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Font Awesome cho các icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6">
+
+    <!-- Container chính -->
+    <div class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-white">
+        
+        <!-- Header chung -->
+        <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-5 text-white text-center relative">
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-wide flex items-center justify-center gap-2">
+                <i class="fa-solid fa-graduation-cap text-yellow-300"></i>
+                ÔN TẬP Tin học lớp 4
+            </h1>
+            <p class="text-blue-100 text-sm sm:text-base mt-1 font-medium">Trường Tiểu học An Hòa • Học kì 1</p>
+        </div>
+
+        <!-- Nội dung ứng dụng -->
+        <div class="p-5 sm:p-8">
+
+            <!-- MÀN HÌNH 1: BẮT ĐẦU (NHẬP TÊN & LỚP) -->
+            <div id="start-screen" class="fade-in text-center space-y-6">
+                <div class="w-24 h-24 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto text-5xl shadow-inner">
+                    <i class="fa-solid fa-user-pen"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Chào mừng em đến với bài ôn tập!</h2>
+                    <p class="text-slate-500 mt-2">
+                        Hãy nhập họ tên và lớp của mình để bắt đầu làm bài nhé. Bài gồm 
+                        <span class="font-bold text-blue-600">20 câu trắc nghiệm</span>, 
+                        <span class="font-bold text-indigo-600">4 câu tự luận</span> và 
+                        <span class="font-bold text-emerald-600">1 bài thực hành</span>.
+                    </p>
+                </div>
+
+                <form id="start-form" class="space-y-4 text-left max-w-md mx-auto">
+                    <div>
+                        <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1">
+                            <i class="fa-solid fa-child text-blue-500 mr-1"></i> Họ và tên của em:
+                        </label>
+                        <input type="text" id="student-name" required placeholder="Ví dụ: Nguyễn Văn A"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-slate-700 font-semibold">
+                    </div>
+                    <div>
+                        <label for="student-class" class="block text-sm font-bold text-slate-700 mb-1">
+                            <i class="fa-solid fa-chalkboard-user text-indigo-500 mr-1"></i> Lớp:
+                        </label>
+                        <input type="text" id="student-class" required placeholder="Ví dụ: 4A"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-slate-700 font-semibold">
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold text-lg py-3.5 rounded-xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-2 mt-4">
+                        <i class="fa-solid fa-play"></i> BẮT ĐẦU LÀM BÀI
+                    </button>
+                </form>
+            </div>
+
+            <!-- MÀN HÌNH 2: LÀM BÀI (TRẮC NGHIỆM & TỰ LUẬN) -->
+            <div id="quiz-screen" class="hidden space-y-5">
+                <!-- Thanh thông tin & tiến độ -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span id="question-badge" class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs uppercase tracking-wider">Trắc nghiệm</span>
+                        <span id="progress-text">Câu 1 / 24</span>
+                    </div>
+                    <div class="text-emerald-600 flex items-center gap-1">
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        Điểm hiện tại: <span id="current-score">0</span>
+                    </div>
+                </div>
+
+                <!-- Thanh tiến trình (Progress Bar) -->
+                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-indigo-500 h-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Khung hiển thị câu hỏi -->
+                <div id="question-container" class="fade-in space-y-5">
+                    <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed whitespace-pre-line">
+                        Nội dung câu hỏi...
+                    </h3>
+
+                    <!-- Khu vực đáp án Trắc nghiệm -->
+                    <div id="mc-options" class="grid grid-cols-1 gap-3"></div>
+
+                    <!-- Khu vực nhập câu trả lời Tự luận -->
+                    <div id="essay-area" class="hidden space-y-3">
+                        <textarea id="essay-input" rows="4" placeholder="Em hãy nhập câu trả lời của mình vào đây..."
+                            class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition text-slate-700 font-medium resize-y"></textarea>
+                    </div>
+                </div>
+
+                <!-- Khu vực phản hồi (Đúng/Sai hoặc Gợi ý tự luận) -->
+                <div id="feedback-box" class="hidden p-4 rounded-xl border-2 text-sm sm:text-base font-medium fade-in">
+                    <div id="feedback-title" class="font-bold text-lg mb-1 flex items-center gap-2"></div>
+                    <div id="feedback-content" class="leading-relaxed"></div>
+                </div>
+
+                <!-- Các nút điều khiển -->
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button id="confirm-btn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold px-8 py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check"></i> Xác nhận
+                    </button>
+                    <button id="next-btn" class="hidden w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        Câu tiếp theo <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MÀN HÌNH 2.5: BÀI THỰC HÀNH TRÊN MÁY TÍNH (KHÔNG CÓ Ô NHẬP LIỆU) -->
+            <div id="practice-screen" class="hidden fade-in space-y-5">
+                <!-- Thanh trạng thái -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-slate-600 bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-emerald-600 text-white px-3 py-1 rounded-full text-xs uppercase tracking-wider">
+                            <i class="fa-solid fa-laptop-code mr-1"></i> Thực hành
+                        </span>
+                        <span class="text-emerald-800">Phần cuối bài ôn tập</span>
+                    </div>
+                    <div class="text-emerald-700 flex items-center gap-1">
+                        <i class="fa-solid fa-star text-yellow-400"></i>
+                        Điểm trắc nghiệm: <span id="practice-score">0</span> / 20
+                    </div>
+                </div>
+
+                <!-- Thanh tiến trình 95% -->
+                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+                    <div class="bg-gradient-to-r from-emerald-500 to-teal-500 h-full transition-all duration-300" style="width: 95%"></div>
+                </div>
+
+                <!-- Tiêu đề bài thực hành -->
+                <div class="text-center space-y-1">
+                    <h2 class="text-xl sm:text-2xl font-bold text-indigo-700">
+                        BÀI THỰC HÀNH TRÊN MÁY TÍNH (Bài 7 &amp; Bài 8)
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base font-medium">
+                        Em hãy đọc kĩ đề bài, làm trực tiếp trên phần mềm <strong>Microsoft PowerPoint</strong> rồi bấm nút <strong>Nộp bài</strong> bên dưới nhé!
+                    </p>
+                </div>
+
+                <!-- Nội dung đề bài -->
+                <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 sm:p-5 space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+                    <p class="font-bold text-slate-800">
+                        <i class="fa-solid fa-file-powerpoint text-orange-500 mr-1"></i> Đề bài:
+                        <span class="font-semibold">Em hãy sử dụng phần mềm trình chiếu Microsoft PowerPoint để tạo một bài trình chiếu gồm 2 trang chiếu với chủ đề “Giới thiệu về trường em” theo các yêu cầu sau:</span>
+                    </p>
+
+                    <div class="space-y-2">
+                        <h3 class="font-bold text-blue-800">1. Trang chiếu 1 (Trang tiêu đề):</h3>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Gõ nội dung bằng tiếng Việt có dấu, có chữ hoa, chữ thường: Tiêu đề <strong>“GIỚI THIỆU VỀ TRƯỜNG EM”</strong>; Nội dung phụ <strong>“Họ và tên: [Tên của em] – Lớp: 4...”</strong>.</li>
+                            <li>Định dạng tiêu đề: Phông chữ <strong>Times New Roman</strong> (hoặc Arial), cỡ chữ <strong>44–54</strong>, kiểu chữ <strong>đậm</strong>, màu chữ <strong>đỏ</strong> (hoặc màu nổi bật).</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h3 class="font-bold text-blue-800">2. Trang chiếu 2 (Trang nội dung và hình ảnh):</h3>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Tiêu đề: <strong>“Những hoạt động em yêu thích ở trường”</strong> (định dạng phông chữ Times New Roman hoặc Arial, kiểu chữ đậm, màu xanh).</li>
+                            <li>Gõ ít nhất 3 hoạt động (ví dụ: <em>Học tập cùng bạn bè; Đọc sách ở thư viện; Tham gia văn nghệ, thể thao</em>) và sử dụng công cụ <strong>gạch đầu dòng (Bullets)</strong> cho danh sách này.</li>
+                            <li>Chèn <strong>1 hình ảnh minh hoạ</strong> có sẵn trong thư mục do thầy/cô cung cấp trên máy tính; điều chỉnh kích thước và vị trí hình ảnh cho cân đối, đẹp mắt.</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h3 class="font-bold text-blue-800">3. Lưu bài và thoát khỏi phần mềm:</h3>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Lưu tệp trình chiếu với tên <strong class="text-indigo-700">Gioi thieu truong em_[ho ten cua em- Lop cua em]</strong> (ví dụ: <em>Gioi thieu truong em_Vo Thu An-4C</em>) vào đúng thư mục tên của em trong ổ đĩa <strong>D/E</strong>.</li>
+                            <li>Nhấn phím <strong>F5</strong> để trình chiếu kiểm tra lại bài làm, sau đó đóng và thoát khỏi phần mềm đúng cách.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Hướng dẫn các bước thao tác dễ hiểu -->
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3 text-slate-700 text-sm sm:text-base">
+                    <h3 class="font-bold text-amber-800 flex items-center gap-2 text-base sm:text-lg">
+                        <i class="fa-solid fa-lightbulb text-yellow-500"></i> Hướng dẫn các bước thực hiện dễ hiểu
+                    </h3>
+
+                    <ol class="space-y-2.5 list-decimal pl-5 leading-relaxed">
+                        <li>
+                            <strong>Mở PowerPoint &amp; bật gõ tiếng Việt:</strong> Mở phần mềm <strong>Unikey</strong> kiểm tra biểu tượng góc phải màn hình đang là chữ <strong class="text-red-600">V</strong> màu đỏ. Sau đó mở <strong>Microsoft PowerPoint</strong> → chọn <strong>Blank Presentation</strong>.
+                        </li>
+                        <li>
+                            <strong>Làm Trang chiếu 1:</strong>
+                            Nháy vào ô tiêu đề gõ <em>GIỚI THIỆU VỀ TRƯỜNG EM</em>, bôi đen dòng chữ rồi vào thẻ <strong>Home → nhóm Font</strong> chọn phông chữ <strong>Times New Roman</strong>, cỡ <strong>44–54</strong>, nút <strong>B</strong> (đậm), nút <strong>A</strong> (màu đỏ). Nháy vào ô bên dưới gõ họ tên và lớp của em.
+                        </li>
+                        <li>
+                            <strong>Thêm Trang chiếu 2:</strong>
+                            Vào thẻ <strong>Home → New Slide → chọn kiểu Title and Content</strong> (hoặc Two Content để dễ đặt chữ và ảnh cạnh nhau).
+                        </li>
+                        <li>
+                            <strong>Gõ nội dung &amp; gạch đầu dòng (Bullets):</strong>
+                            Ở ô tiêu đề gõ <em>Những hoạt động em yêu thích ở trường</em> (chữ đậm, màu xanh). Ở ô nội dung, gõ ít nhất 3 hoạt động (mỗi hoạt động bấm <strong>Enter</strong> xuống dòng), bôi đen rồi bấm nút <strong>Bullets</strong> (biểu tượng chấm đầu dòng trong nhóm Paragraph).
+                        </li>
+                        <li>
+                            <strong>Chèn hình ảnh minh hoạ:</strong>
+                            Vào thẻ <strong>Insert → Pictures → This Device...</strong> → tìm đến thư mục ảnh thầy/cô cung cấp, chọn 1 hình ảnh và nhấn <strong>Insert</strong>. Kéo các chấm tròn ở góc ảnh để phóng to/thu nhỏ và kéo ảnh đặt gọn gàng, cân đối.
+                        </li>
+                        <li>
+                            <strong>Lưu bài vào ổ đĩa D/E:</strong>
+                            Nhấn tổ hợp phím <strong>Ctrl + S</strong> (hoặc vào <strong>File → Save As → Browse</strong>), chọn ổ đĩa <strong>D:</strong> hoặc <strong>E:</strong> → mở thư mục tên của em → gõ tên tệp theo mẫu <em>Gioi thieu truong em_Ten-Lop</em> → nhấn <strong>Save</strong>.
+                        </li>
+                        <li>
+                            <strong>Trình chiếu kiểm tra &amp; nộp bài:</strong>
+                            Nhấn phím <strong>F5</strong> để xem toàn màn hình (nhấn <strong>Esc</strong> để thoát trình chiếu). Đóng PowerPoint đúng cách (bấm dấu <strong>X</strong> góc trên bên phải). Cuối cùng quay lại đây và bấm nút <strong>Nộp bài</strong> bên dưới!
+                        </li>
+                    </ol>
+
+                    <!-- Nhắc nhở tên file mẫu tự động theo tên học sinh -->
+                    <div class="bg-white border border-amber-300 rounded-xl p-3 text-sm text-slate-700 flex items-start gap-2">
+                        <i class="fa-solid fa-tag text-amber-500 mt-1"></i>
+                        <div>
+                            Gợi ý tên tệp của em: <strong id="suggested-filename" class="text-indigo-700 break-all">Gioi thieu truong em_Ten-Lop</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nút Nộp bài để nhận kết quả & gửi thông tin -->
+                <div class="flex items-center justify-center pt-2">
+                    <button id="submit-practice-btn"
+                        class="w-full sm:w-auto bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold text-lg px-10 py-4 rounded-xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> NỘP BÀI &amp; XEM KẾT QUẢ
+                    </button>
+                </div>
+            </div>
+
+            <!-- MÀN HÌNH 3: KẾT QUẢ -->
+            <div id="result-screen" class="hidden fade-in text-center space-y-6">
+                <div class="w-24 h-24 bg-yellow-100 text-yellow-500 rounded-full flex items-center justify-center mx-auto text-5xl shadow-inner">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Chúc mừng em đã hoàn thành!</h2>
+                    <p id="result-student-info" class="text-slate-600 font-semibold mt-1 text-lg"></p>
+                </div>
+
+                <!-- Thẻ điểm số -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-2xl p-6 max-w-sm mx-auto space-y-2 shadow-sm">
+                    <p class="text-slate-600 font-bold uppercase text-sm tracking-wider">Điểm phần trắc nghiệm</p>
+                    <div class="text-5xl font-bold text-blue-600">
+                        <span id="final-score">0</span><span class="text-2xl text-slate-400"> / <span id="final-total-mc">20</span></span>
+                    </div>
+                    <p class="text-sm text-indigo-600 font-medium pt-1">
+                        <i class="fa-solid fa-clock"></i> Các câu tự luận &amp; bài thực hành chờ giáo viên chấm
+                    </p>
+                </div>
+
+                <!-- Trạng thái gửi Google Sheet -->
+                <div id="sheet-status" class="text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-2 bg-slate-100 text-slate-600">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Đang gửi kết quả cho giáo viên...
+                </div>
+
+                <div class="pt-2">
+                    <button id="restart-btn" class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold text-lg px-8 py-3.5 rounded-xl shadow-lg transform transition active:scale-95 inline-flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Làm lại bài ôn tập
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /**
+         * CẤU HÌNH GOOGLE SHEET WEB APP URL
+         * Thay đường dẫn bên dưới bằng URL Web App sau khi bạn triển khai Google Apps Script
+         */
+        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbySFvzgQA2EC-FwxJyZgsy0flfxEg3qnUvhGU74w19BURYp4_nItkov1UJYuoqPO2Lxrg/exec";
+
+        // DỮ LIỆU 20 CÂU TRẮC NGHIỆM (Đã bỏ nhãn Mức - Bài)
+		const mcQuestionsData = [
+			{ q: "Thiết bị nào dưới đây là phần cứng của máy tính?", options: ["Phần mềm trình chiếu PowerPoint.", "Chương trình luyện gõ bàn phím.", "Màn hình, bàn phím, chuột, thân máy.", "Trò chơi điện tử trên máy tính."], answer: 2 },
+			{ q: "Phát biểu nào sau đây là đúng về mối quan hệ giữa phần cứng và phần mềm?", options: ["Phần cứng có thể làm việc độc lập, không cần đến phần mềm.", "Phần mềm có thể tự làm mọi việc, không cần đến phần cứng.", "Phần mềm được lưu trữ trong phần cứng và điều khiển phần cứng hoạt động.", "Máy tính chỉ cần phần cứng là đủ để hoạt động bình thường."], answer: 2 },
+			{ q: "Hành động nào sau đây là sử dụng máy tính đúng cách, an toàn cho cả phần cứng và phần mềm?", options: ["Nhấn và giữ nút công tắc trên thân máy để tắt máy tính cho nhanh.", "Vừa sử dụng máy tính vừa uống nước ngay cạnh bàn phím.", "Đặt máy tính ở nơi thoáng mát, khô ráo và tắt máy bằng lệnh Start → Power → Shut down.", "Dùng khăn ướt để lau sạch bụi bẩn trên màn hình và bàn phím."], answer: 2 },
+			{ q: "Lợi ích chính của việc gõ bàn phím đúng cách là gì?", options: ["Tiết kiệm thời gian, công sức và bảo vệ sức khỏe.", "Giúp bàn phím luôn mới và sạch sẽ.", "Giúp máy tính chạy nhanh hơn.", "Không cần sử dụng chuột khi làm việc với máy tính."], answer: 0 },
+			{ q: "Khi gõ các phím trên hàng phím số đúng cách, ngón trỏ tay trái phụ trách gõ những phím số nào?", options: ["Phím số 1 và 2.", "Phím số 2 và 3.", "Phím số 4 và 5.", "Phím số 6 và 7."], answer: 2 },
+			{ q: "Trên trang web thường có những loại thông tin chính nào?", options: ["Chỉ có văn bản và hình ảnh.", "Văn bản, hình ảnh, âm thanh, video và siêu liên kết.", "Chỉ có âm thanh và video.", "Chỉ có văn bản và siêu liên kết."], answer: 1 },
+			{ q: "Khi di chuyển con trỏ chuột đến một vị trí có chứa siêu liên kết trên trang web, con trỏ chuột thường chuyển thành hình dạng nào?", options: ["Hình mũi tên.", "Hình đồng hồ cát.", "Hình bàn tay.", "Hình dấu cộng."], answer: 2 },
+			{ q: "Việc cố tình truy cập vào những trang web có nội dung không phù hợp với lứa tuổi không gây ra tác hại nào dưới đây?", options: ["Có những suy nghĩ tiêu cực và lệch lạc.", "Có nguy cơ bị lừa đảo, dụ dỗ, bắt nạt trên mạng.", "Lãng phí thời gian học tập và vui chơi bổ ích.", "Làm bàn phím và chuột máy tính bị hỏng ngay lập tức."], answer: 3 },
+			{ q: "Địa chỉ nào sau đây là địa chỉ của một máy tìm kiếm phổ biến trên Internet?", options: ["google.com", "powerpoint.com", "unikey.vn", "word.com"], answer: 0 },
+			{ q: "Em muốn tìm kiếm thông tin về vai trò của không khí đối với con người. Từ khóa nào sau đây là phù hợp nhất?", options: ["Không khí.", "Con người.", "Vai trò của không khí đối với con người.", "Không khí có màu gì?"], answer: 2 },
+			{ q: "Để đổi tên một tệp hoặc thư mục trong máy tính, em chọn tệp/thư mục đó rồi chọn nút lệnh nào trên dải lệnh Home?", options: ["Copy.", "Delete.", "Move to.", "Rename."], answer: 3 },
+			{ q: "Khi em sao chép (Copy → Paste) một thư mục từ vị trí cũ sang vị trí mới, kết quả sẽ như thế nào?", options: ["Thư mục đó chỉ còn ở vị trí mới, không còn ở vị trí cũ.", "Thư mục đó cùng các tệp và thư mục con bên trong sẽ tồn tại ở cả vị trí cũ và vị trí mới.", "Thư mục đó bị xóa khỏi máy tính.", "Chỉ sao chép được tên thư mục, không sao chép được các tệp bên trong."], answer: 1 },
+			{ q: "Trong phòng thực hành, bạn Huy đã tự ý xóa một số tệp trong thư mục Windows ở ổ đĩa C:. Thao tác nhầm này có thể gây ra hậu quả nghiêm trọng nào?", options: ["Làm mất ảnh chụp của bạn Huy.", "Làm hỏng màn hình máy tính.", "Gây lỗi chương trình, treo máy tính hoặc máy tính không khởi động được.", "Không gây ảnh hưởng gì đến máy tính."], answer: 2 },
+			{ q: "Trong các phần mềm dưới đây, phần mềm nào là phần mềm miễn phí?", options: ["Microsoft PowerPoint.", "Microsoft Word.", "Từ điển mtd-Lạc Việt.", "Phần mềm luyện gõ phím Kiran's Typing Tutor."], answer: 3 },
+			{ q: "Vì sao chúng ta chỉ nên sử dụng phần mềm có bản quyền?", options: ["Giúp giữ an toàn thông tin trên máy tính và tránh vi phạm pháp luật.", "Được nhà sản xuất hỗ trợ khi phần mềm gặp sự cố, trục trặc.", "Bảo vệ quyền lợi của người làm ra phần mềm có ích cho xã hội.", "Cả A, B và C đều đúng."], answer: 3 },
+			{ q: "Hai kiểu gõ chữ tiếng Việt phổ biến hiện nay trên máy tính là gì?", options: ["Telex và VNI.", "Unikey và Evkey.", "Word và PowerPoint.", "Shift và Caps Lock."], answer: 0 },
+			{ q: "Để gõ được từ \"quê hương\" theo kiểu gõ Telex, em gõ dãy phím nào sau đây?", options: ["quee huong", "quee huwowng", "que huwowng", "quee huwong"], answer: 1 },
+			{ q: "Trong phần mềm hỗ trợ gõ tiếng Việt Unikey ở góc dưới bên phải màn hình, khi biểu tượng đang hiển thị chữ E màu xanh, em cần làm gì để gõ được tiếng Việt có dấu?", options: ["Nháy chuột vào chữ E để chuyển sang chữ V màu đỏ.", "Tắt máy tính và khởi động lại.", "Nhấn giữ phím Shift trong suốt quá trình gõ.", "Xóa phần mềm Unikey đi."], answer: 0 },
+			{ q: "Các nút lệnh dùng để định dạng phông chữ, cỡ chữ, kiểu chữ, màu chữ trên trang chiếu nằm trong nhóm lệnh nào của dải lệnh Home?", options: ["Nhóm lệnh Slides.", "Nhóm lệnh Font.", "Nhóm lệnh Paragraph.", "Nhóm lệnh Drawing."], answer: 1 },
+			{ q: "Để định dạng một tiêu đề trên trang chiếu có kiểu chữ vừa in đậm, vừa in nghiêng, sau khi chọn đoạn văn bản đó, em nháy chuột vào cặp nút lệnh nào?", options: ["B và U.", "I và U.", "B và I.", "B và Bullets."], answer: 2 }
+		];
+
+		// DỮ LIỆU 4 CÂU TỰ LUẬN (Đã bỏ nhãn Mức - Bài)
+		const essayQuestionsData = [
+			{ q: "a) Hãy kể tên 2 thiết bị phần cứng và 2 phần mềm máy tính mà em biết. Nếu thiếu phần mềm thì phần cứng máy tính có hoạt động được không?\nb) Sắp xếp các bước gõ hàng phím số: (1) Vươn ngón tay để gõ phím số tương ứng; (2) Đưa ngón tay về vị trí xuất phát trên hàng phím cơ sở; (3) Đặt ngón tay ở vị trí xuất phát trên hàng phím cơ sở.", suggestion: "a) Ví dụ phần cứng: màn hình, chuột; phần mềm: PowerPoint, Unikey. Thiếu phần mềm thì phần cứng không hoạt động được vì phần mềm điều khiển phần cứng.\nb) Thứ tự đúng: (3) → (1) → (2)." },
+			{ q: "a) Hãy nêu 3 tác hại khi trẻ em cố tình truy cập vào những trang web không phù hợp với lứa tuổi.\nb) Nêu 4 bước cơ bản để tìm kiếm thông tin trên Internet bằng máy tìm kiếm.", suggestion: "a) Suy nghĩ tiêu cực/lệch lạc; nguy cơ bị lừa đảo, dụ dỗ, bắt nạt trên mạng; lãng phí thời gian học tập.\nb) (1) Xác định từ khóa → (2) Mở trình duyệt và vào máy tìm kiếm → (3) Gõ từ khóa, nhấn Enter → (4) Chọn siêu liên kết phù hợp để xem chi tiết." },
+			{ q: "Bạn Thu An chuyển từ Nhóm 1 sang Nhóm 2. Trong máy tính đang có thư mục Thu An nằm trong Nhóm 1.\na) Nên dùng Di chuyển hay Sao chép? Giải thích vì sao.\nb) Nêu 2 tác hại có thể xảy ra nếu thao tác nhầm với tệp và thư mục.", suggestion: "a) Nên dùng Di chuyển (Move to) để chuyển thư mục sang Nhóm 2 và không để lại bản thừa ở Nhóm 1.\nb) Làm mất thông tin; gây lỗi chương trình/treo máy hoặc làm rối cấu trúc thư mục." },
+			{ q: "a) Nếu biết bạn mình định tải và dùng trái phép một phần mềm không miễn phí mà không có bản quyền, em sẽ khuyên bạn điều gì?\nb) Dựa vào quy tắc gõ chữ tiếng Việt theo kiểu Telex, hãy viết dãy kí tự cần gõ để được cụm từ: \"Cảnh đẹp quê hương\".", suggestion: "a) Khuyên bạn không dùng trái phép vì vi phạm pháp luật, ảnh hưởng quyền tác giả và dễ nhiễm mã độc/mất an toàn thông tin.\nb) Canhr ddepj quee huwowng." }
+		];
+
+        // Biến trạng thái
+        let studentName = "";
+        let studentClass = "";
+        let allQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let selectedOptionIndex = null;
+        let essayAnswers = [];
+
+        // Các phần tử DOM
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const practiceScreen = document.getElementById('practice-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const startForm = document.getElementById('start-form');
+        
+        const questionBadge = document.getElementById('question-badge');
+        const progressText = document.getElementById('progress-text');
+        const progressBar = document.getElementById('progress-bar');
+        const currentScoreEl = document.getElementById('current-score');
+        const questionText = document.getElementById('question-text');
+        const mcOptionsEl = document.getElementById('mc-options');
+        const essayArea = document.getElementById('essay-area');
+        const essayInput = document.getElementById('essay-input');
+        
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackContent = document.getElementById('feedback-content');
+        
+        const confirmBtn = document.getElementById('confirm-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitPracticeBtn = document.getElementById('submit-practice-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const sheetStatus = document.getElementById('sheet-status');
+        const practiceScoreEl = document.getElementById('practice-score');
+        const suggestedFilenameEl = document.getElementById('suggested-filename');
+
+        // Hàm xáo trộn mảng (Fisher-Yates)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Bắt đầu làm bài
+        startForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            studentName = document.getElementById('student-name').value.trim();
+            studentClass = document.getElementById('student-class').value.trim();
+
+            if (!studentName || !studentClass) return;
+
+            startQuiz();
+        });
+
+        function startQuiz() {
+            // Xáo trộn 20 câu trắc nghiệm, sau đó nối tiếp 4 câu tự luận
+            const shuffledMC = shuffleArray(mcQuestionsData).map(item => ({ ...item, type: 'mc' }));
+            const essays = essayQuestionsData.map(item => ({ ...item, type: 'essay' }));
+            allQuestions = [...shuffledMC, ...essays];
+
+            currentIndex = 0;
+            score = 0;
+            essayAnswers = [];
+            currentScoreEl.textContent = score;
+
+            startScreen.classList.add('hidden');
+            practiceScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = allQuestions[currentIndex];
+            selectedOptionIndex = null;
+
+            // Reset giao diện
+            feedbackBox.classList.add('hidden');
+            confirmBtn.classList.remove('hidden');
+            confirmBtn.disabled = true;
+            nextBtn.classList.add('hidden');
+            mcOptionsEl.innerHTML = '';
+            essayInput.value = '';
+            essayInput.disabled = false;
+
+            // Cập nhật tiến độ
+            progressText.textContent = `Câu ${currentIndex + 1} / ${allQuestions.length}`;
+            const progressPercent = (currentIndex / allQuestions.length) * 90;
+            progressBar.style.width = `${progressPercent}%`;
+
+            questionText.textContent = q.q;
+
+            if (q.type === 'mc') {
+                questionBadge.textContent = "Trắc nghiệm";
+                questionBadge.className = "bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs uppercase tracking-wider";
+                mcOptionsEl.classList.remove('hidden');
+                essayArea.classList.add('hidden');
+
+                const labels = ['A', 'B', 'C', 'D'];
+                q.options.forEach((optText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50 font-semibold text-slate-700 flex items-start gap-3';
+                    btn.innerHTML = `
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 font-bold flex items-center justify-center shrink-0 border border-slate-200">${labels[idx]}</span>
+                        <span class="pt-1">${optText}</span>
+                    `;
+                    btn.addEventListener('click', () => selectOption(idx, btn));
+                    mcOptionsEl.appendChild(btn);
+                });
+            } else {
+                questionBadge.textContent = "Tự luận";
+                questionBadge.className = "bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs uppercase tracking-wider";
+                mcOptionsEl.classList.add('hidden');
+                essayArea.classList.remove('hidden');
+
+                essayInput.oninput = () => {
+                    confirmBtn.disabled = essayInput.value.trim().length === 0;
+                };
+            }
+        }
+
+        function selectOption(idx, selectedBtn) {
+            selectedOptionIndex = idx;
+            confirmBtn.disabled = false;
+
+            const allBtns = mcOptionsEl.querySelectorAll('button');
+            allBtns.forEach(btn => {
+                btn.classList.remove('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+                const badge = btn.querySelector('span:first-child');
+                badge.classList.remove('bg-blue-500', 'text-white', 'border-blue-500');
+                badge.classList.add('bg-slate-100', 'text-slate-600');
+            });
+
+            selectedBtn.classList.add('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+            const activeBadge = selectedBtn.querySelector('span:first-child');
+            activeBadge.classList.remove('bg-slate-100', 'text-slate-600');
+            activeBadge.classList.add('bg-blue-500', 'text-white', 'border-blue-500');
+        }
+
+        // Xử lý bấm Xác nhận
+        confirmBtn.addEventListener('click', () => {
+            const q = allQuestions[currentIndex];
+            confirmBtn.classList.add('hidden');
+            nextBtn.classList.remove('hidden');
+            nextBtn.innerHTML = currentIndex === allQuestions.length - 1 
+                ? 'Đến phần Thực hành <i class="fa-solid fa-laptop-code"></i>' 
+                : 'Câu tiếp theo <i class="fa-solid fa-arrow-right"></i>';
+
+            feedbackBox.classList.remove('hidden');
+
+            if (q.type === 'mc') {
+                const allBtns = mcOptionsEl.querySelectorAll('button');
+                allBtns.forEach(btn => btn.disabled = true);
+
+                const labels = ['A', 'B', 'C', 'D'];
+                const isCorrect = selectedOptionIndex === q.answer;
+
+                if (isCorrect) {
+                    score++;
+                    currentScoreEl.textContent = score;
+                    allBtns[selectedOptionIndex].classList.add('border-emerald-500', 'bg-emerald-50');
+                    feedbackBox.className = 'p-4 rounded-xl border-2 border-emerald-200 bg-emerald-50 text-emerald-800 fade-in';
+                    feedbackTitle.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500"></i> Chính xác! Em làm tốt lắm!';
+                    feedbackContent.textContent = `Em đã nhận được 1 điểm.`;
+                } else {
+                    allBtns[selectedOptionIndex].classList.add('border-rose-500', 'bg-rose-50');
+                    allBtns[q.answer].classList.add('border-emerald-500', 'bg-emerald-50');
+                    feedbackBox.className = 'p-4 rounded-xl border-2 border-rose-200 bg-rose-50 text-rose-800 fade-in';
+                    feedbackTitle.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-500"></i> Chưa đúng rồi!';
+                    feedbackContent.innerHTML = `Đáp án đúng là: <strong>${labels[q.answer]}. ${q.options[q.answer]}</strong>. Em ghi nhớ nhé!`;
+                }
+            } else {
+                // Tự luận
+                essayInput.disabled = true;
+                essayAnswers.push({ question: q.q, answer: essayInput.value.trim() });
+
+                feedbackBox.className = 'p-4 rounded-xl border-2 border-amber-200 bg-amber-50 text-amber-900 fade-in';
+                feedbackTitle.innerHTML = '<i class="fa-solid fa-hourglass-half text-amber-600"></i> Đã ghi nhận câu trả lời (Chờ chấm)';
+                feedbackContent.innerHTML = `<div class="mt-2 p-3 bg-white rounded-lg border border-amber-200 text-slate-700 whitespace-pre-line"><strong>Gợi ý đáp án đúng:</strong>\n${q.suggestion}</div>`;
+            }
+        });
+
+        // Chuyển câu tiếp theo hoặc sang màn hình Thực hành
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < allQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showPracticeScreen();
+            }
+        });
+
+        // Hiển thị màn hình Bài thực hành trên máy tính
+        function showPracticeScreen() {
+            quizScreen.classList.add('hidden');
+            practiceScreen.classList.remove('hidden');
+            practiceScoreEl.textContent = score;
+
+            // Tạo gợi ý tên file theo họ tên và lớp học sinh đã nhập (bỏ dấu tiếng Việt)
+            const removeAccents = (str) => str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+            const safeName = removeAccents(studentName).trim();
+            const safeClass = removeAccents(studentClass).trim();
+            suggestedFilenameEl.textContent = `Gioi thieu truong em_${safeName}-${safeClass}`;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Bấm nút Nộp bài ở màn hình Thực hành
+        submitPracticeBtn.addEventListener('click', () => {
+            finishQuiz();
+        });
+
+        function finishQuiz() {
+            progressBar.style.width = '100%';
+            quizScreen.classList.add('hidden');
+            practiceScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            document.getElementById('result-student-info').textContent = `Học sinh: ${studentName} • Lớp: ${studentClass}`;
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-total-mc').textContent = mcQuestionsData.length;
+
+            sendDataToGoogleSheet();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Gửi kết quả về Google Sheet
+        function sendDataToGoogleSheet() {
+            if (!GOOGLE_SHEET_URL || GOOGLE_SHEET_URL === "THAY_URL_WEB_APP_CUA_BAN_VAO_DAY") {
+                sheetStatus.className = "text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-2 bg-amber-100 text-amber-700";
+                sheetStatus.innerHTML = '<i class="fa-solid fa-circle-info"></i> Chưa cấu hình URL Google Sheet (xem hướng dẫn).';
+                return;
+            }
+
+            const payload = {
+                name: studentName,
+                className: studentClass,
+                score: score,
+                totalMC: mcQuestionsData.length
+            };
+
+            fetch(GOOGLE_SHEET_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Quan trọng để gửi cross-origin tới Apps Script không bị lỗi CORS
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                sheetStatus.className = "text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-2 bg-emerald-100 text-emerald-700";
+                sheetStatus.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Đã gửi kết quả về Google Sheet thành công!';
+            })
+            .catch(err => {
+                console.error(err);
+                sheetStatus.className = "text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-2 bg-rose-100 text-rose-700";
+                sheetStatus.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Không thể gửi kết quả, vui lòng thử lại sau.';
+            });
+        }
+
+        // Nút làm lại
+        restartBtn.addEventListener('click', () => {
+            startQuiz();
+        });
+    </script>
+</body>
+</html>
