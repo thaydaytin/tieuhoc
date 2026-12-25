@@ -3,284 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="icon" href="./favicon.png" type="image/png">
   <title>Thầy Dạy Tin - Góc Thông Tin</title>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-  <style>
-    /* Reset và thiết lập cơ bản */
-    html, body {
-      box-sizing: border-box;
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      width: 100%;
-    }
-
-    *, *::before, *::after {
-      box-sizing: inherit;
-    }
-
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: linear-gradient(to bottom right, #87CEEB, #FFFACD); /* Nền gradient màu trời và cát */
-      background-attachment: fixed; /* Cố định nền */
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      color: #333;
-    }
-
-    /* Header - Giữ nguyên phong cách đã thống nhất */
-     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2px 40px;
-      background-color: #42a5f5;
-      border-bottom: 4px solid #1e88e5;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-    .logo img {
-      height: 100px;
-    }
-    nav a {
-      margin-left: 25px;
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 1.2rem;
-      color: white;
-      transition: all 0.3s ease;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-    }
-    nav a:hover {
-      color: #FFD700;
-      transform: scale(1.1);
-    }
-
-    .wrapper {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px;
-      width: 100%;
-    }
-
-    /* Hero Section (Banner) */
-    .hero {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-around;
-      padding: 0px 20px; /* Đã điều chỉnh padding để khớp với các trang khác */
-      background-color: #bbdefb; /* Màu xanh nhạt */
-      border-radius: 25px; /* Bo tròn */
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Bóng đổ */
-      margin-bottom: 30px; /* Khoảng cách dưới */
-      width: 100%; /* Đã thay đổi để banner rộng toàn bộ chiều ngang */
-      max-width: none; /* Đã loại bỏ giới hạn chiều rộng tối đa */
-      border: 5px solid #90EE90; /* Viền xanh lá cây nhạt */
-      margin-top: 0; /* Đã loại bỏ margin-top */
-    }
-    .hero-text {
-      max-width: 500px;
-      text-align: left;
-      padding: 0; /* Đã điều chỉnh padding cho text để khớp với các trang khác */
-    }
-    .hero-text h1 {
-      font-family: 'Patrick Hand', sans-serif;
-      font-size: 3.2rem; /* Lớn hơn */
-      margin-bottom: 20px;
-      color: #FF6347; /* Màu đỏ cà chua */
-      text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.1);
-    }
-    .hero-text p {
-      font-size: 1.5rem; /* Lớn hơn */
-      margin-bottom: 20px;
-      color: #4682B4; /* Xanh thép */
-    }
-    .hero img {
-      max-width: 500px; /* Giới hạn kích thước ảnh */
-      width: 100%; /* Đảm bảo ảnh co giãn */
-      height: auto;
-      border-radius: 0; /* Đã loại bỏ bo tròn */
-      margin-top: 0px;
-      box-shadow: none; /* Đã loại bỏ đổ bóng */
-    }
-	.container {
-      background-color: #bbdefb ; /* Màu xanh */
-	  width: 90%;
-      max-width: 1200px;
-      margin: 20px auto;
-      padding: 30px;
-      border-radius: 25px;
-      text-align: center;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-      border: 5px solid #FFD700;
-    }
-	.news-list {
-	  list-style: none;
-	  padding: 0;
-	  margin: 0;
-	  text-align: left; /* ✅ canh lề trái */
-	  font-family: 'Patrick Hand', cursive; /* ✅ font Patrick Hand */
-	  font-size: 20px;
-	}
-
-	.news-list li {
-	  padding: 8px 0;
-	  border-bottom: 1px solid #ddd;
-	}
-
-	.news-list li a {
-	  text-decoration: none;
-	  color: #333;
-	  display: inline-flex;
-	  align-items: center;
-	}
-
-	.news-list li a:hover {
-	  color: #007BFF;
-	}
-
-	.news-icon {
-	  width: 40px;
-	  height: 40px;
-	  margin-right: 8px;
-	  vertical-align: middle;
-	}
-    /* Nút trong hero section */
-    .class-buttons button {
-      font-family: 'Patrick Hand', sans-serif;
-      font-weight: 700;
-      background: linear-gradient(to right, #4CAF50, #8BC34A); /* Gradient xanh lá cây */
-      color: white;
-      padding: 15px 30px; /* Lớn hơn */
-      margin: 8px;
-      border: none;
-      border-radius: 30px; /* Bo tròn nhiều hơn */
-      font-size: 1.2rem; /* Lớn hơn */
-      cursor: pointer;
-      transition: all 0.3s ease-in-out;
-      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-      position: relative;
-      overflow: hidden;
-    }
-    .class-buttons button::before { /* Hiệu ứng lấp lánh */
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      background: rgba(255, 255, 255, 0.3);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      transition: width 0.4s ease, height 0.4s ease;
-      z-index: 1;
-    }
-    .class-buttons button:hover::before {
-      width: 200%;
-      height: 200%;
-    }
-    .class-buttons button:hover {
-      background: linear-gradient(to right, #388E3C, #689F38); /* Gradient xanh đậm hơn */
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
-    }
-    .class-buttons button:active {
-      transform: translateY(0);
-      box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Footer - Giữ nguyên phong cách đã thống nhất */
-    footer {
-      background-color: #64b5f6;
-      color: white;
-      text-align: center;
-      padding: 20px 10px;
-      font-size: 1rem;
-      border-top: 4px solid #1e88e5;
-      box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
-      width: 100%;
-    }
-    footer p {
-      margin: 5px 0;
-      font-weight: 600;
-    }
-	
-	
-    footer {
-      background-color: #64b5f6;
-      color: white;
-      text-align: center;
-      padding: 20px 10px;
-      font-size: 1rem;
-      border-top: 4px solid #1e88e5;
-      box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
-    }
-    footer p {
-      margin: 5px 0;
-      font-weight: 600;
-    }
-	
-    /* Responsive */
-    @media (max-width: 768px) {
-	header {
-		flex-direction: row;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		padding: 10px 30px;
-	  }
-
-	  .logo {
-		flex: 1;
-		display: flex;
-		justify-content: flex-start;
-	  }
-
-	  nav {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-		padding-top: 1px;
-	  }
-
-	  nav a {
-		margin: 3px 10px;
-		font-size: 1.1rem;
-	  }
-      .hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 20px;
-      }
-      .hero-text h1 {
-        font-size: 2.2rem;
-      }
-      .hero-text p {
-        font-size: 1.2rem;
-      }
-      .hero img {
-        max-width: 80%; /* Ảnh lớn hơn trên mobile */
-        margin-top: 20px;
-      }
-      .class-buttons button {
-        width: 80%;
-        margin-top: 10px;
-        font-size: 1rem;
-        padding: 10px 20px;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body>
-	<header>
+	<header class="site-header">
 		<div class="logo">
 		   <a href="index.html"> 
-				<img src="logo.png" alt="Logo Thầy Dạy Tin">
+				<img src="logo.png" alt="Logo Thầy Dạy Tin" decoding="async">
 			</a>
 		</div>
 		<nav>
@@ -300,17 +32,17 @@
 			<button onclick="window.location.href='#'" hidden>Xem ngay</button>
 		  </div>
 		</div>
-		<img src="ThongTinBanner.png" alt="Tin học" />
+		<img src="ThongTinBanner.png" alt="Tin học" decoding="async" />
 	  </section>
 
-	  <div class="container">
+	  <div class="panel">
       <div class="news-list" id="newsList">
         <!-- Danh sách Tin sẽ được thêm ở đây -->
       </div>
     </div>
 	</div>
   
-  <footer>
+  <footer class="site-footer">
     <p>🌟 Cùng nhau học tập thật vui và sáng tạo mỗi ngày! 🌟</p>
     <p>© 2025 - Trang web được xây dựng dành riêng cho học sinh Tiểu học ❤️</p>
   </footer>

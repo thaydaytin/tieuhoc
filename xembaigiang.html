@@ -2,13 +2,23 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="./favicon.png" type="image/png">
   <title>Thầy Dạy Tin - Xem bài giảng</title>
   <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
     iframe {
       width: 100%;
       height: 100vh;
+      height: 100dvh;
       border: none;
+      display: block;
     }
     #logo {
       position: fixed;
@@ -18,6 +28,13 @@
       height: auto;
       z-index: 999;
       opacity: 0.9;
+    }
+    @media (max-width: 600px) {
+      #logo {
+        width: 52px;
+        top: 6px;
+        right: 6px;
+      }
     }
   </style>
 </head>

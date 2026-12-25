@@ -3,274 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../favicon.png" type="image/png">
   <title>Thầy Dạy Tin - Chọn trò chơi</title>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-  <style>
-    /* Reset và thiết lập cơ bản */
-    html, body {
-      box-sizing: border-box;
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      width: 100%;
-    }
-
-    *, *::before, *::after {
-      box-sizing: inherit;
-    }
-
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: linear-gradient(to bottom right, #87CEEB, #FFFACD); /* Nền gradient màu trời và cát */
-      background-size: cover;
-	  background-attachment: fixed;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      color: #333;
-      text-align: center;
-    }
-
-    /* Header - Giữ nguyên phong cách đã thống nhất */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2px 40px;
-      background-color: #42a5f5;
-      border-bottom: 4px solid #1e88e5;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      width: 100%;
-    }
-    .logo img {
-      height: 100px;
-    }
-    nav a {
-      margin-left: 25px;
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 1.2rem;
-      color: white;
-      transition: all 0.3s ease;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-    }
-    nav a:hover {
-      color: #FFD700;
-      transform: scale(1.1);
-    }
-
-    /* Wrapper cho nội dung chính */
-    .wrapper {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px;
-      width: 100%;
-    }
-
-    h2 {
-      font-family: 'Patrick Hand', sans-serif;
-      color: #FF6347; /* Màu đỏ cà chua */
-      font-size: 2.8rem; /* Lớn hơn một chút */
-      margin-bottom: 10px;
-      text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.1);
-    }
-    h3 {
-      font-family: 'Patrick Hand', sans-serif;
-      color: #4682B4; /* Xanh thép */
-      font-size: 2.2rem; /* Lớn hơn một chút */
-      margin-top: 5px;
-      margin-bottom: 20px;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-    }
-    p {
-      font-size: 1.2rem;
-      color: #1565c0;
-      font-weight: 600;
-      margin-bottom: 30px;
-    }
-
-    /* Thẻ trò chơi */
-    .cards {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 30px; /* Tăng khoảng cách giữa các thẻ */
-      padding: 20px;
-    }
-    .card-link {
-      text-decoration: none;
-      display: block;
-    }
-    .card {
-      background-color: rgba(255, 255, 255, 0.95); /* Nền trắng trong suốt hơn */
-      border-radius: 25px; /* Bo tròn nhiều hơn */
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Bóng đổ lớn hơn */
-      overflow: hidden;
-      width: 280px; /* Rộng hơn một chút */
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      border: 5px solid #FFD700; /* Viền vàng tươi sáng */
-      position: relative;
-      cursor: pointer; /* Thêm cursor pointer */
-    }
-    .card::before { /* Hiệu ứng trang trí */
-      content: '';
-      position: absolute;
-      top: -10px;
-      left: -10px;
-      right: -10px;
-      bottom: -10px;
-      background: url('https://placehold.co/50x50/ADD8E6/FFFFFF?text=%E2%9C%A8') repeat; /* Lấp lánh nhỏ */
-      opacity: 0.05;
-      z-index: 0;
-    }
-    .card:hover {
-      transform: translateY(-8px) scale(1.03); /* Hiệu ứng nảy và phóng to */
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
-      border-color: #FFA500; /* Đổi màu viền khi hover */
-    }
-    .card img {
-      width: 100%;
-      height: 180px; /* Chiều cao ảnh lớn hơn */
-      object-fit: cover;
-      border-bottom: 3px solid #FFC107; /* Viền dưới ảnh */
-    }
-    .card-body {
-      padding: 15px; /* Tăng padding */
-      text-align: center;
-    }
-    .card-body h3 {
-      font-family: 'Patrick Hand', sans-serif;
-      margin-top: 10px;
-      color: #D84315; /* Màu đỏ cam đậm */
-      font-size: 1.8rem; /* Lớn hơn */
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-    }
-    .card-body p {
-      margin: 10px 0 0;
-      font-weight: 600;
-      font-size: 1rem; /* Lớn hơn một chút */
-      color: #555;
-    }
-	/* Honor Board Section */
-    .honor-board {
-      text-align: center;
-      padding: 10px 20px;
-      background-color: rgba(255, 255, 255, 0.95); /* Nền trắng trong suốt */
-      border-radius: 25px;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-      margin-bottom: 30px;
-      width: 90%;
-      max-width: 900px; /* Giới hạn chiều rộng */
-      border: 5px solid #FFD700; /* Viền vàng tươi sáng */
-    }
-    .honor-board h2 {
-      font-family: 'Patrick Hand', sans-serif;
-      color: #FF6347; /* Màu đỏ cà chua */
-      font-size: 2.8rem;
-      margin-bottom: 20px;
-      text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.1);
-    }
-    
-    /* Footer - Giữ nguyên phong cách đã thống nhất */
-    footer {
-      background-color: #64b5f6;
-      color: white;
-      text-align: center;
-      padding: 20px 10px;
-      font-size: 1rem;
-      border-top: 4px solid #1e88e5;
-      box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
-      width: 100%;
-    }
-    footer p {
-      margin: 5px 0;
-      font-weight: 600;
-    }
-	#reloadIcon {
-		width: 30px;
-		height: 30px;
-		cursor: pointer;
-		margin-left: 10px;
-		vertical-align: middle;
-		transition: transform 0.3s ease;
-	  }
-	  /* hiệu ứng xoay */
-	  .rotate {
-		animation: spin 0.5s linear;
-	  }
-	  @keyframes spin {
-		from { transform: rotate(0deg); }
-		to   { transform: rotate(360deg); }
-	  }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      header {
-		flex-direction: row;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		padding: 10px 30px;
-	  }
-
-	  .logo {
-		flex: 1;
-		display: flex;
-		justify-content: flex-start;
-	  }
-
-	  nav {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-		padding-top: 1px;
-	  }
-
-	  nav a {
-		margin: 3px 10px;
-		font-size: 1.1rem;
-	  }
-      h2 {
-        font-size: 2.2rem;
-      }
-      h3 {
-        font-size: 1.8rem;
-      }
-      .cards {
-        padding: 20px 10px;
-        gap: 20px;
-      }
-      .card {
-        width: 75%; /* Chiếm gần hết chiều rộng trên mobile */
-      }
-      .card img {
-        height: 150px;
-      }
-      .card-body h3 {
-        font-size: 1.3rem;
-      }
-      .card-body p {
-        font-size: 0.9rem;
-      }
-	  .honor-board {
-        padding: 30px 10px;
-      }
-      .honor-board h2 {
-        font-size: 2.2rem;
-      }
-      .honor-board iframe {
-        width: 95%;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=2">
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="logo">
       <a href="../index.html">
-        <img src="../logo.png" alt="Logo Thầy Dạy Tin">
+        <img src="../logo.png" alt="Logo Thầy Dạy Tin" decoding="async">
       </a>
     </div>
     <nav>
@@ -282,14 +24,14 @@
   </header>
 	
   <div class="wrapper">
-    <h2 id="tieude"></h2>
-    <h3>🎮 Chọn trò chơi</h3>
+    <h2 id="tieude" class="section-title"></h2>
+    <h3 class="section-subtitle">🎮 Chọn trò chơi</h3>
     
-    <p>📝 Làm bài tập thông qua các trò chơi bên dưới</p>
+    <p class="section-lead">📝 Làm bài tập thông qua các trò chơi bên dưới</p>
 
-    <section class="cards">
+    <section class="cards cards--four">
       <div class="card" onclick="startGame('gametracnghiem.html')">
-        <img src="icon/1.png" alt="Trắc nghiệm chọn nhanh">
+        <img class="card-media" src="icon/1.png" alt="Trắc nghiệm chọn nhanh" decoding="async">
         <div class="card-body">
           <h3>Trắc nghiệm chọn nhanh</h3>
           <p>Chọn đáp án đúng và nhanh nhất</p>
@@ -297,7 +39,7 @@
       </div>
 
       <div class="card" onclick="startGame('gameCauCa.html')">
-        <img src="icon/5.png" alt="Câu cá học tập">
+        <img class="card-media" src="icon/5.png" alt="Câu cá học tập" decoding="async">
         <div class="card-body">
           <h3>Câu cá học tập</h3>
           <p>Hãy câu những con cá to nhất và trả lời các câu hỏi</p>
@@ -305,7 +47,7 @@
       </div>
 	  
 	  <div class="card" onclick="startGame('gameBanChim.html')">
-        <img src="icon/6.png" alt="Bắn ná Cao Su">
+        <img class="card-media" src="icon/6.png" alt="Bắn ná Cao Su" decoding="async">
         <div class="card-body">
           <h3>Bắn ná Cao Su</h3>
           <p>Hãy đọc câu hỏi và bắn chọn đáp án đúng</p>
@@ -313,7 +55,7 @@
       </div>
 
       <div class="card" onclick="startGame('gameLatManhGhep.html')"> 
-        <img src="icon/tuimu/Picture1.png" alt="Xé túi mù">
+        <img class="card-media" src="icon/tuimu/Picture1.png" alt="Xé túi mù" decoding="async">
         <div class="card-body">
           <h3>Xé túi mù</h3>
           <p>Chọn mở túi mù và trả lời các câu hỏi bên trong</p>
@@ -330,11 +72,11 @@
 			 title="Tải lại bảng vinh danh" 
 			 onclick="reloadBoard()" >
 	  </h2>
-	  <div id="top10-container">Đang tải dữ liệu...</div>
+	  <div id="top10-container" class="table-scroll">Đang tải dữ liệu...</div>
 	</section>
   </div>
 
-  <footer style="background-color: #64b5f6; color: white; text-align: center; padding: 20px 10px; font-size: 1rem; border-top: 4px solid #1e88e5;">
+  <footer class="site-footer">
     <p>🌟 Cùng nhau học tập thật vui và sáng tạo mỗi ngày! 🌟</p>
     <p>© 2025 - Trang web được xây dựng dành riêng cho học sinh Tiểu học ❤️</p> 
 
