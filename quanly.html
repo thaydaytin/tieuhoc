@@ -2,321 +2,1049 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="./favicon.png" type="image/png" />
   <title>Quản lý lớp học — Thầy dạy tin</title>
 
-  <!-- Font & Icons -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Chart.js (for ranking chart) -->
+  <!-- Chart.js (for ranking & student chart) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
-    :root{
-      --primary:#1976D2;
-      --accent:#26A69A;
-      --bg:#EAF4FF;
-      --card:#FFFFFF;
-      --muted:#6b7280;
-      --success:#00C853;
-      --warning:#FFEB3B;
-      --danger:#FF3D00;
-      --glass: rgba(255,255,255,0.7);
-      --shadow: 0 6px 18px rgba(8,35,63,0.08);
+    :root {
+      --primary: #0369a1;
+      --primary-light: #0284c7;
+      --primary-deep: #075985;
+      --accent: #0d9488;
+      --accent-gold: #eab308;
+      --bg-sky: #bae6fd;
+      --bg-mint: #f0f9ff;
+      --bg-blue-soft: #dbeafe;
+      --card: #ffffff;
+      --surface-soft: #f0f7ff;
+      --border-soft: #bae6fd;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --muted: #475569;
+      --success: #15803d;
+      --success-hover: #166534;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(7, 89, 133, 0.08);
+      --shadow-md: 0 8px 22px rgba(7, 89, 133, 0.14);
+      --shadow-lg: 0 18px 46px rgba(15, 23, 42, 0.24);
     }
-    *{box-sizing:border-box;font-family:"Poppins",system-ui,Segoe UI,Roboto,Arial,sans-serif}
-    body{
-      margin:0;
-      min-height:100vh;
-      background: linear-gradient(180deg, #f6fbff 0%, #eaf4ff 100%);
-      color:#0b2540;
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      width: 100%;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(96, 165, 250, 0.24) 0%, transparent 40%),
+        linear-gradient(145deg, var(--bg-sky) 0%, var(--bg-mint) 48%, var(--bg-blue-soft) 100%);
+      line-height: 1.45;
+    }
+
+    button, select, input {
+      font-family: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    .class-item:focus-visible,
+    .fab-sub:focus-visible {
+      outline: 3px solid var(--accent-gold);
+      outline-offset: 2px;
     }
 
     /* Header */
-    header.app-header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:18px 28px;
-      background:var(--primary);
-      color:white;
-      box-shadow: 0 6px 18px rgba(25,118,210,0.18);
-      position:sticky;
-      top:0; z-index: 50;
+    header.app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 24px;
+      background: linear-gradient(90deg, var(--primary-deep) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--accent-gold);
+      box-shadow: 0 4px 14px rgba(7, 89, 133, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-    .brand {font-size:20px; font-weight:700; display:flex; align-items:center; gap:12px;}
-    .brand .dot{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#fff9,#ffffff44);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--primary)}
-    .header-tools{display:flex; gap:10px; align-items:center;}
 
-    .tool-btn{
-      background: rgba(255,255,255,0.12);
-      border: none; color: white;
-      padding:8px 12px;border-radius:10px; cursor:pointer;
-      display:inline-flex; align-items:center; gap:8px; font-weight:600;
-      box-shadow:none;
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
-    .tool-btn:hover{transform:translateY(-3px); transition:0.18s ease;}
+
+    .brand .dot {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    .header-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .tool-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background-color: var(--accent-gold);
+      border-color: #fde047;
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    .tool-btn:active {
+      transform: scale(0.97);
+    }
 
     /* Layout */
-    .container{
-      max-width:1200px;
-      margin:28px auto;
-      padding:0 20px 80px;
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 22px auto 0;
+      padding: 0 18px 96px;
     }
 
     /* Top controls: class + week + actions */
-    .controls{
-      display:flex; gap:16px; align-items:center; margin-bottom:18px; flex-wrap:wrap;
-    }
-    .card{
-      background:var(--card); border-radius:12px; padding:14px; box-shadow:var(--shadow);
-    }
-    .class-select{
-      display:flex; gap:12px; align-items:center;
-      padding:10px 14px; border-radius:10px;
-    }
-    .class-grid{ display:flex; gap:10px; flex-wrap:wrap; }
-    .class-item{
-      min-width:92px; padding:10px 12px; border-radius:10px; background:linear-gradient(180deg,#fff,#f6fbff);
-      border:1px solid #ecf3fb; cursor:pointer; font-weight:600; color:var(--primary);
-    }
-    .class-item.active{ background:var(--primary); color:white; box-shadow:0 6px 20px rgba(25,118,210,0.14) }
-
-    .week-select{
-      display:flex; gap:8px; align-items:center;
-    }
-    select, input[type=number]{
-      padding:8px 10px; border-radius:8px; border:1px solid #dbe7f7; background:white;
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 18px;
     }
 
-    .actions{ display:flex; gap:8px; align-items:center; }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      border: 2px solid rgba(186, 230, 253, 0.85);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .class-select {
+      flex: 1 1 460px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .control-label {
+      font-weight: 800;
+      color: var(--primary-deep);
+      white-space: nowrap;
+      font-size: 0.98rem;
+    }
+
+    .class-grid {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .class-item {
+      min-width: 72px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--primary-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .class-item:hover {
+      background: #dbeafe;
+      border-color: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .class-item.active {
+      background: var(--primary);
+      border-color: var(--primary-deep);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(3, 105, 161, 0.24);
+    }
+
+    .week-select {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    select, input[type="number"], input[type="password"] {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--primary-light);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn-like, .btn-dislike, .btn-neutral {
+      border: none;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-like {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .btn-like:hover { background: var(--success-hover); }
+
+    .btn-dislike {
+      background: var(--danger);
+      color: #ffffff;
+    }
+    .btn-dislike:hover { background: var(--danger-hover); }
+
+    .btn-neutral {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+    .btn-neutral:hover { background: #cbd5e1; }
+
+    .btn-like:active, .btn-dislike:active, .btn-neutral:active {
+      transform: scale(0.96);
+    }
 
     /* Students grid */
-    .students{
-      display:grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap:16px;
-      margin-top:16px;
-    }
-    .student-card{
-      background:var(--card); border-radius:12px; padding:12px; box-shadow:var(--shadow);
-      display:flex; gap:12px; align-items:center; transition:transform .14s ease;
-    }
-    .student-card:hover{ transform:translateY(-6px) }
-    .avatar{
-      width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-      font-weight:700; color:white; font-size:18px;
-      flex-shrink:0;
-    }
-    .student-info{ flex:1 }
-    .student-name{ font-weight:700; font-size:16px; color:#07324a; }
-    .student-meta{ color:var(--muted); font-size:13px; margin-top:6px; }
-    .student-actions{ display:flex; flex-direction:column; gap:8px; align-items:flex-end }
-
-    .btn-like, .btn-dislike{
-      border:none; padding:8px 10px; border-radius:8px; cursor:pointer; font-weight:700; color:white;
-      display:inline-flex; gap:6px; align-items:center; justify-content:center;
-    }
-    .btn-like{ background: linear-gradient(90deg,#00C853,#26A69A); }
-    .btn-dislike{ background: linear-gradient(90deg,#FF7043,#FF3D00); }
-
-    .score-badge{
-      margin-top:8px; font-weight:700; color:#07324a; background:#f1f7ff; padding:4px 8px; border-radius:8px; font-size:13px;
+    .students {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
     }
 
-    /* Floating tools */
-    .fab{
-      position:fixed; right:28px; bottom:28px; z-index:80;
-      display:flex; flex-direction:column; gap:10px; align-items:center;
+    .student-card {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid rgba(186, 230, 253, 0.85);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
-    .fab-main{
-      width:64px; height:64px; border-radius:50%; background:var(--primary); color:white; border:none;
-      box-shadow: 0 12px 30px rgba(25,118,210,0.28); font-size:26px; cursor:pointer;
-      display:flex; align-items:center; justify-content:center;
+
+    .student-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #7dd3fc;
     }
-    .fab-sub{ width:48px;height:48px;border-radius:10px;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer }
 
-    /* Ranking popup */
-    .overlay{
-      position:fixed; inset:0; background:rgba(3,10,28,0.6); display:none; align-items:center; justify-content:center; z-index:200;
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border-soft);
+      background: var(--surface-soft);
     }
-    .ranking-modal{
-      width:92%; max-width:960px; background: linear-gradient(180deg,#ffffff,#f7fbff); border-radius:16px; padding:20px; box-shadow:0 20px 60px rgba(3,10,28,0.32);
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
     }
-    .ranking-header{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    .ranking-body{ display:flex; gap:18px; margin-top:12px; flex-wrap:wrap; }
-    .top-list{ width:360px; display:flex; flex-direction:column; gap:8px; }
-    .top-item{ display:flex; gap:12px; align-items:center; padding:10px; border-radius:10px; background:white; box-shadow:var(--shadow); }
-    .medal{ width:56px; height:56px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:white; }
-    .medal.gold{ background: linear-gradient(90deg,#FFD54A,#FFC107) }
-    .medal.silver{ background: linear-gradient(90deg,#BDBDBD,#9E9E9E) }
-    .medal.bronze{ background: linear-gradient(90deg,#FFAB91,#FF7043) }
 
-    .close-btn{ background:transparent;border:none;color:var(--muted);font-weight:700;cursor:pointer }
+    .avatar .initials {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
 
-    /* small helpers */
-    .muted{ color:var(--muted); font-size:13px }
-    .hidden{ display:none }
+    .student-info {
+      flex: 1;
+      min-width: 0;
+    }
 
-    /* loader */
-    .loader{ width:24px;height:24px;border-radius:50%; border:3px solid #e6f0ff;border-top-color:var(--primary); animation:spin 1s linear infinite }
-    @keyframes spin { to { transform:rotate(360deg) } }
+    .student-name {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-deep);
+      cursor: pointer;
+      overflow-wrap: anywhere;
+      line-height: 1.25;
+    }
 
-    /* login overlay */
+    .student-name:hover {
+      text-decoration: underline;
+    }
+
+    .student-meta {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      align-items: center;
+    }
+
+    .score-cell {
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--primary-deep);
+      transition: background-color 0.35s ease;
+    }
+
+    .student-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .student-actions .btn-like,
+    .student-actions .btn-dislike {
+      min-width: 46px;
+      min-height: 44px;
+      padding: 6px 10px;
+      font-size: 1.1rem;
+    }
+
+    /* Floating tools (collapsible) */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .fab-main {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      box-shadow: 0 10px 26px rgba(3, 105, 161, 0.36);
+      font-size: 1.8rem;
+      line-height: 1;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .fab.open .fab-main {
+      transform: rotate(45deg);
+      background: var(--danger);
+    }
+
+    .fab-menu {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .fab.open .fab-menu {
+      display: flex;
+    }
+
+    .fab-sub {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background: var(--card);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.35rem;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .fab-sub:hover {
+      background: var(--surface-soft);
+      transform: scale(1.06);
+    }
+
+    /* Modals / Overlays */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 200;
+    }
+
+    .ranking-modal {
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      max-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--border-soft);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .ranking-modal--compact {
+      max-width: 440px;
+    }
+
+    .ranking-modal--student {
+      max-width: 740px;
+    }
+
+    .ranking-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--surface-soft);
+    }
+
+    .ranking-header h2,
+    .ranking-header h3 {
+      margin: 0;
+      color: var(--primary-deep);
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .ranking-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .ranking-body {
+      padding: 12px 4px 4px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .ranking-chart-scroll {
+      width: 100%;
+      position: relative;
+      min-height: 360px;
+    }
+
+    #rankingChart {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .close-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      color: var(--text-main);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    /* Timer */
+    .timer-ring-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 12px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-ring {
+      width: 220px;
+      height: 220px;
+      transform: rotate(-90deg);
+    }
+
+    .timer-display {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--primary-deep);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .timer-inputs {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .timer-inputs input {
+      width: 82px;
+      text-align: center;
+    }
+
+    .timer-controls {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    /* Wheel popup */
+    .wheel-popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 250;
+    }
+
+    .wheel-content {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-align: center;
+      max-width: 100%;
+      max-height: 94vh;
+      max-height: 94dvh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      border: 3px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    #wheelCanvas {
+      width: min(86vw, 66vh, 560px);
+      height: auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 6px solid var(--primary);
+      background: #e0f2fe;
+      cursor: pointer;
+      display: block;
+    }
+
+    .wheel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .winner-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 90vw;
+      text-align: center;
+      font-size: clamp(1.7rem, 4.5vw, 3rem);
+      font-weight: 800;
+      color: #ffffff;
+      background: rgba(21, 128, 61, 0.95);
+      border: 4px solid #fde047;
+      padding: 24px 36px;
+      border-radius: var(--radius-lg);
+      display: none;
+      z-index: 10002;
+      cursor: pointer;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      animation: winnerPulse 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes winnerPulse {
+      from { transform: translate(-50%, -50%) scale(1); }
+      to   { transform: translate(-50%, -50%) scale(1.05); }
+    }
+
+    /* Fireworks canvas placed at root level so both Wheel & Timer display it */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 10001;
+    }
+
+    /* Student detail modal */
+    .student-detail-body {
+      display: flex;
+      gap: 20px;
+      margin-top: 14px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      overflow-y: auto;
+    }
+
+    .student-detail-side {
+      flex: 0 0 180px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #stuAvatarLarge {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--surface-soft);
+      border: 3px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #stuAvatarLarge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #stuAvatarLarge .initials {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #ffffff;
+      font-size: 2rem;
+    }
+
+    .student-detail-main {
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .stu-chart-wrap {
+      position: relative;
+      height: 220px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* Camera preview */
+    .camera-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 8px auto;
+      border: 3px solid var(--primary);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    #webcamVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .camera-overlay {
+      position: absolute;
+      inset: 0;
+      border: 2px dashed rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+    }
+
+    .camera-overlay::after {
+      content: "";
+      position: absolute;
+      top: 15%;
+      left: 15%;
+      width: 70%;
+      height: 70%;
+      border: 2px solid #fde047;
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+
+    /* Login overlay */
     #loginOverlay {
-      position: fixed; inset:0; background: rgba(2,6,23,0.6); display:flex; align-items:center; justify-content:center; z-index:9999;
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.35) 0%, transparent 45%),
+        linear-gradient(145deg, rgba(3, 105, 161, 0.85) 0%, rgba(15, 23, 42, 0.82) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
     }
+
     #loginBox {
-      background:white; padding:26px; border-radius:12px; width:360px; box-shadow:0 20px 60px rgba(0,0,0,0.2); text-align:center;
+      background: #ffffff;
+      padding: 28px 24px;
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--border-soft);
+      width: 100%;
+      max-width: 390px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
     }
+
+    #loginBox h3 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+      color: var(--primary-deep);
+    }
+
     #loginBox input {
-      width:100%; padding:10px; margin-top:12px; border-radius:8px; border:1px solid #e6f0ff;
+      width: 100%;
+      margin-top: 12px;
     }
-    #loginError { color:#c62828; margin-top:8px; }
 
-	/* === Hiệu ứng +1 / -1 bay lên === */
-	.fx-score {
-	  position: absolute;
-	  font-weight: bold;
-	  font-size: 22px;
-	  opacity: 1;
-	  animation: flyUp 0.8s ease-out forwards;
-	  pointer-events: none;
-	  z-index: 1000;
-	}
-
-	@keyframes flyUp {
-	  0% {
-		transform: translateY(0) scale(1);
-		opacity: 1;
-	  }
-	  100% {
-		transform: translateY(-40px) scale(1.5);
-		opacity: 0;
-	  }
-	}
-
-	
-    /* responsive */
-    @media (max-width:640px){
-      .students{ grid-template-columns: repeat(2, 1fr); }
-      .student-card{ padding:10px }
+    #loginError {
+      color: var(--danger);
+      font-weight: 700;
+      margin-top: 10px;
+      font-size: 0.95rem;
     }
-	/* Popup bảng xếp hạng - có thanh cuộn dọc */
-	.ranking-body {
-	  display: block !important;
-	  padding: 15px 25px;
-	  max-height: 80vh;        /* Chiều cao giới hạn 80% màn hình */
-	  overflow-y: auto;        /* Cho phép cuộn dọc */
-	  overflow-x: hidden;
-	}
 
-	.ranking-chart-scroll {
-	  width: 100%;
-	  min-height: 400px;
-	}
+    /* Helpers */
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
 
-	#rankingChart {
-	  width: 100% !important;
-	  display: block;
-	}
+    .loader {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 4px solid #dbeafe;
+      border-top-color: var(--primary);
+      animation: spin 0.9s linear infinite;
+    }
 
-	/* Student popup specifics (đặt cùng style hiện có) */
-	#stuAvatarLarge img { width:96px; height:96px; object-fit:cover; border-radius:50%; display:block; }
-	#stuAvatarLarge .initials { width:96px; height:96px; display:flex; align-items:center; justify-content:center; border-radius:50%; font-weight:800; color:white; font-size:28px; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
 
-  
-	.wheel-popup {
-	  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-	  background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center;
-	  flex-direction: column; z-index: 9999;
-	}
-	.wheel-content {
-	  background: white; border-radius: 16px; padding: 20px; text-align: center;
-	  box-shadow: 0 0 30px rgba(0,0,0,0.4); animation: fadeIn 0.3s ease-in-out;
-	}
-	@keyframes fadeIn { from { opacity: 0; transform: scale(0.8);} to { opacity: 1; transform: scale(1);} }
-	#wheelCanvas {
-	  border-radius: 50%; border: 6px solid #1976d2; background: #e3f2fd; cursor: pointer;
-	}
-	.winner-popup {
-	  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-	  font-size: 48px; font-weight: bold; color: #fff; background: rgba(46,125,50,0.9);
-	  padding: 30px 60px; border-radius: 20px; display: none; z-index: 10000;
-	  animation: blink 1s infinite alternate;
-	}
-	@keyframes blink { from { opacity: 1; transform: translate(-50%, -50%) scale(1);} to { opacity: 0.6; transform: translate(-50%, -50%) scale(1.05);} }
-	#fireworksCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    /* Flying +1 / -1 effect */
+    .fx-score {
+      position: fixed;
+      font-weight: 800;
+      font-size: 1.45rem;
+      pointer-events: none;
+      z-index: 10003;
+      transform: translate(-50%, 0);
+      animation: flyUp 0.8s ease-out forwards;
+    }
 
-	/* Avatar image */
-	.avatar { position: relative; overflow: hidden; }
-	.avatar img {
-	  width: 56px;
-	  height: 56px;
-	  object-fit: cover;
-	  display: block;
-	  border-radius: 50%;
-	  border: 1px solid rgba(255,255,255,0.12);
-	}
-	.avatar .initials {
-	  width: 56px;
-	  height: 56px;
-	  display:flex;
-	  align-items:center;
-	  justify-content:center;
-	  border-radius:50%;
-	  font-weight:700;
-	  font-size:18px;
-	  color:white;
-	}
-	/* Khung chứa camera và vùng chọn mặt */
-	.camera-container {
-	  position: relative;
-	  width: 200px;
-	  height: 200px;
-	  margin: 10px auto;
-	  border: 2px solid var(--primary);
-	  border-radius: 8px;
-	  overflow: hidden;
-	  background: #000;
-	}
-	#webcamVideo {
-	  width: 100%;
-	  height: 100%;
-	  object-fit: cover;
-	}
-	/* Khung lưới hỗ trợ canh mặt */
-	.camera-overlay {
-	  position: absolute;
-	  top: 0; left: 0; width: 100%; height: 100%;
-	  border: 2px dashed rgba(255,255,255,0.5);
-	  box-sizing: border-box;
-	  pointer-events: none;
-	}
-	.camera-overlay::after {
-	  content: "";
-	  position: absolute;
-	  top: 15%; left: 15%; width: 70%; height: 70%;
-	  border: 2px solid yellow;
-	  border-radius: 50%;
-	  opacity: 0.6;
-	}
-</style>
+    @keyframes flyUp {
+      0%   { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -44px) scale(1.45); opacity: 0; }
+    }
 
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 10004;
+      width: min(92vw, 420px);
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      background: var(--primary-deep);
+    }
+
+    .toast--success { background: var(--success); }
+    .toast--error   { background: var(--danger); }
+    .toast--warn    { background: #b45309; }
+
+    /* Responsive */
+    @media (min-width: 1440px) {
+      .container { max-width: 1440px; }
+      .students { grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); }
+    }
+
+    @media (min-width: 1920px) {
+      html { font-size: 18px; }
+      .container { max-width: 1680px; }
+    }
+
+    @media (max-width: 768px) {
+      header.app-header {
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .brand {
+        justify-content: center;
+      }
+
+      .header-tools {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .tool-btn {
+        width: 100%;
+        font-size: 0.92rem;
+        padding: 8px 10px;
+      }
+
+      .container {
+        padding: 0 12px 92px;
+        margin-top: 14px;
+      }
+
+      .class-select,
+      .week-select,
+      .actions {
+        width: 100%;
+      }
+
+      .week-select select {
+        flex: 1;
+      }
+
+      .actions .btn-like {
+        flex: 1;
+      }
+
+      .students {
+        grid-template-columns: 1fr;
+      }
+
+      .ranking-modal {
+        padding: 14px;
+      }
+
+      .student-detail-side {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .class-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .class-item {
+        min-width: 0;
+        padding: 8px 6px;
+        font-size: 0.9rem;
+      }
+
+      #loginBox {
+        padding: 22px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
+  <!-- Fireworks canvas (global so both Wheel & Timer display it) -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- Toast notifications -->
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
   <!-- LOGIN OVERLAY -->
   <div id="loginOverlay">
-    <div id="loginBox">
+    <form id="loginBox" onsubmit="event.preventDefault(); attemptLogin();">
       <h3>🔐 Đăng nhập quản lý lớp</h3>
-      <input type="password" id="passwordInput" placeholder="Nhập mật khẩu">
-      <div style="margin-top:12px; display:flex; gap:8px; justify-content:center;">
-        <button class="btn-like" onclick="attemptLogin()">Đăng nhập</button>
+      <div class="muted">Chào mừng Thầy đến với trang quản lý lớp học</div>
+      <input type="password" id="passwordInput" placeholder="Nhập mật khẩu" autocomplete="current-password" />
+      <div style="margin-top:14px;">
+        <button type="submit" class="btn-like" style="width:100%;">Đăng nhập</button>
       </div>
-      <div id="loginError" class="muted" style="display:none"></div>
-      <div style="margin-top:10px; font-size:12px; color:#666">Chào mừng Thầy đến với trang quản lý lớp học </div>
-    </div>
+      <div id="loginError" style="display:none"></div>
+    </form>
   </div>
 
   <!-- HEADER -->
@@ -325,260 +1053,277 @@
       <div class="dot">AH1</div>
       <div>
         <div>Quản lý lớp học</div>
-        <div style="font-size:12px; opacity:0.9">Thầy dạy tin</div>
+        <div class="brand-sub">Thầy dạy tin</div>
       </div>
     </div>
 
     <div class="header-tools">
-      <button class="tool-btn" onclick="openRanking()">📊 Bảng xếp hạng</button>
-      <button class="tool-btn" onclick="openWheel()">🎯 Gọi ngẫu nhiên</button>
-      <button class="tool-btn" onclick="openTimer()">⏰ Đồng hồ</button>
-      <button class="tool-btn" onclick="logout()">🚪 Đăng xuất</button>
+      <button type="button" class="tool-btn" onclick="openRanking()">📊 Bảng xếp hạng</button>
+      <button type="button" class="tool-btn" onclick="openWheel()">🎯 Gọi ngẫu nhiên</button>
+      <button type="button" class="tool-btn" onclick="openTimer()">⏰ Đồng hồ</button>
+      <button type="button" class="tool-btn" onclick="logout()">🚪 Đăng xuất</button>
     </div>
   </header>
 
   <!-- MAIN -->
-  <div class="container" id="mainContent" style="display:none">
+  <main class="container" id="mainContent" style="display:none">
     <!-- Controls -->
     <div class="controls">
-      <div class="card class-select" style="display:flex;align-items:center;gap:12px;">
-        <div style="font-weight:700;color:var(--primary)">Chọn lớp</div>
-        <div class="class-grid" id="classGrid">
-          <!-- class cards inserted here -->
-        </div>
+      <div class="card class-select">
+        <div class="control-label">Chọn lớp</div>
+        <div class="class-grid" id="classGrid"></div>
       </div>
 
       <div class="card week-select">
-        <label style="font-weight:700; margin-right:6px;">Tuần</label>
-        <select id="weekSelector" onchange="setCurrentWeek(this.value)">
-          <!-- options inserted by JS -->
-        </select>
-        <div style="margin-left:10px; font-size:13px; color:var(--muted)">Tuần đang chọn</div>
+        <label class="control-label" for="weekSelector">Tuần</label>
+        <select id="weekSelector" onchange="setCurrentWeek(this.value)"></select>
       </div>
 
       <div class="card actions">
-        <button class="btn-like" onclick="copyStudents()">📋 Copy danh sách</button>
-        <button class="btn-like" onclick="refreshStudents()">🔄 Làm mới</button>
+        <button type="button" class="btn-like" onclick="copyStudents()">📋 Copy danh sách</button>
+        <button type="button" class="btn-neutral" onclick="refreshStudents()">🔄 Làm mới</button>
       </div>
     </div>
 
     <!-- Student grid -->
-    <div id="studentList" class="students">
-      <!-- student cards injected here -->
-    </div>
-  </div>
+    <div id="studentList" class="students"></div>
+  </main>
 
-  <!-- Floating action buttons -->
+  <!-- Collapsible floating action buttons -->
   <div class="fab" style="display:none" id="fabTools">
-    <button class="fab-main" title="Công cụ">＋</button>
-    <div style="display:flex;flex-direction:column;align-items:center;margin-top:8px;">
-      <div class="fab-sub" title="Gọi ngẫu nhiên" onclick="openWheel()">🎯</div>
-      <div class="fab-sub" title="Đồng hồ" onclick="openTimer()">⏰</div>
-      <div class="fab-sub" title="Bảng xếp hạng" onclick="openRanking()">📊</div>
-      <div class="fab-sub" title="Trò chơi" onclick="alert('Tính năng mini-game sẽ được thêm vào')">🎮</div>
+    <button type="button" class="fab-main" id="fabMainBtn" title="Mở công cụ" aria-expanded="false" onclick="toggleFab()">＋</button>
+    <div class="fab-menu">
+      <button type="button" class="fab-sub" title="Gọi ngẫu nhiên" onclick="toggleFab(false); openWheel()">🎯</button>
+      <button type="button" class="fab-sub" title="Đồng hồ" onclick="toggleFab(false); openTimer()">⏰</button>
+      <button type="button" class="fab-sub" title="Bảng xếp hạng" onclick="toggleFab(false); openRanking()">📊</button>
+      <button type="button" class="fab-sub" title="Trò chơi" onclick="toggleFab(false); showToast('Tính năng mini-game sẽ được thêm vào sau!', 'warn')">🎮</button>
     </div>
   </div>
 
   <!-- Popup: Ranking -->
-  <div id="rankingOverlay" class="overlay" style="display:none;">
+  <div id="rankingOverlay" class="overlay" onclick="if(event.target===this) closeRanking()">
     <div class="ranking-modal">
       <div class="ranking-header">
-        <div style="display:flex; gap:12px; align-items:center;">
-          <h2 style="margin:0">Bảng xếp hạng — Top 10</h2>
-          <div class="muted">Hiển thị: <select id="rankingMode" onchange="renderRanking()"><option value="week">Tuần</option><option value="total">Tổng điểm</option></select></div>
-          <div style="margin-left:6px;">
-            <label class="muted">Tuần:</label>
-            <select id="rankingWeek" onchange="renderRanking()"></select>
-          </div>
+        <div class="ranking-filters">
+          <h2>📊 Bảng xếp hạng cả lớp</h2>
+          <label class="muted" for="rankingMode">Chế độ:</label>
+          <select id="rankingMode" onchange="renderRanking()">
+            <option value="week">Theo tuần</option>
+            <option value="total">Tổng điểm</option>
+          </select>
+          <label class="muted" id="rankingWeekLabel" for="rankingWeek">Tuần:</label>
+          <select id="rankingWeek" onchange="renderRanking()"></select>
         </div>
-        <div>
-          <button class="close-btn" onclick="closeRanking()">✖ Đóng</button>
-        </div>
+        <button type="button" class="close-btn" onclick="closeRanking()">✖ Đóng</button>
       </div>
 
       <div class="ranking-body">
-        <div class="top-list" id="topList">
-          <!-- top items -->
-        </div>
-        <div style="flex:1">
-          <canvas id="rankingChart" height="360"></canvas>
+        <div class="ranking-chart-scroll" id="rankingChartWrap">
+          <canvas id="rankingChart"></canvas>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Popup: Timer -->
-  <div id="timerPopup" class="overlay" style="display:none;">
-    <div class="ranking-modal" style="max-width:420px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 style="margin:0">⏳ Đồng hồ đếm ngược</h3>
-        <button class="close-btn" onclick="closeTimer()">✖</button>
+  <div id="timerPopup" class="overlay" onclick="if(event.target===this) closeTimer()">
+    <div class="ranking-modal ranking-modal--compact">
+      <div class="ranking-header">
+        <h3>⏳ Đồng hồ đếm ngược</h3>
+        <button type="button" class="close-btn" onclick="closeTimer()">✖</button>
       </div>
 
-      <div style="text-align:center; margin-top:14px;">
-        <div style="display:flex; justify-content:center;">
-          <svg class="progress-ring" width="220" height="220" style="transform:rotate(-90deg);">
-            <circle class="progress-ring__background" stroke="#ffffff44" stroke-width="10" fill="transparent" r="100" cx="110" cy="110"/>
-            <circle class="progress-ring__circle" stroke="#fff" stroke-width="10" fill="transparent" r="100" cx="110" cy="110"/>
+      <div style="text-align:center; padding-top:6px;">
+        <div class="timer-ring-wrap">
+          <svg class="progress-ring" viewBox="0 0 220 220">
+            <circle class="progress-ring__background" stroke="#e2e8f0" stroke-width="12" fill="transparent" r="98" cx="110" cy="110" />
+            <circle class="progress-ring__circle" stroke="#16a34a" stroke-width="12" stroke-linecap="round" fill="transparent" r="98" cx="110" cy="110" />
           </svg>
-          <div style="position:absolute; font-size:36px; font-weight:700; margin-top:60px; color:#0b2540" id="timerDisplay">05:00</div>
+          <div class="timer-display" id="timerDisplay">05:00</div>
         </div>
 
-        <div style="margin-top:18px;">
-          <label style="color:var(--muted)">Phút</label>
-          <input type="number" id="minutesInput" value="5" min="0" style="width:80px;">
-          <label style="color:var(--muted); margin-left:8px;">Giây</label>
-          <input type="number" id="secondsInput" value="0" min="0" max="59" style="width:80px;">
+        <div class="timer-inputs">
+          <label for="minutesInput">Phút</label>
+          <input type="number" id="minutesInput" value="5" min="0" max="120" />
+          <label for="secondsInput">Giây</label>
+          <input type="number" id="secondsInput" value="0" min="0" max="59" />
         </div>
 
-        <div style="margin-top:16px; display:flex; gap:8px; justify-content:center;">
-          <button class="btn-like" onclick="startTimer()">▶ Bắt đầu</button>
-          <button class="btn-dislike" onclick="pauseTimer()">⏸ Tạm dừng</button>
-          <button style="background:#fff;border-radius:8px;padding:8px 12px;font-weight:700" onclick="resetTimer()">🔄 Đặt lại</button>
+        <div class="timer-controls">
+          <button type="button" class="btn-like" onclick="startTimer()">▶ Bắt đầu</button>
+          <button type="button" class="btn-dislike" id="pauseTimerBtn" onclick="pauseTimer()">⏸ Tạm dừng</button>
+          <button type="button" class="btn-neutral" onclick="resetTimer()">🔄 Đặt lại</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Popup vòng quay học sinh -->
-<div id="wheelPopup" class="wheel-popup">
-  <canvas id="fireworksCanvas"></canvas>
-  <div class="wheel-content">
-    <canvas id="wheelCanvas" width="600" height="600"></canvas>
-    <div style="margin-top:20px;">
-      <button onclick="spinWheel()">🎡 Quay</button>
-      <button onclick="closeWheel()">✖ Đóng</button>
-    </div>
-  </div>
-  <div id="winnerPopup" class="winner-popup"></div>
-</div>
-
-<!-- Popup: Student detail -->
-<div id="studentOverlay" class="overlay" style="display:none; align-items:center; justify-content:center;">
-  <div class="ranking-modal" style="max-width:720px; width:92%;">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="margin:0" id="stuNameTitle">Thông tin học sinh</h3>
-      <button class="close-btn" onclick="closeStudentPopup()">✖</button>
-    </div>
-
-    <div style="display:flex; gap:14px; margin-top:12px; align-items:flex-start; flex-wrap:wrap;">
-      <div style="flex:0 0 110px; text-align:center;">
-        <div id="stuAvatarLarge" style="width:96px;height:96px;border-radius:50%;overflow:hidden;margin:0 auto 8px;background:#eee;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;"></div>
-        
-		<div id="cameraArea" style="display:none; text-align:center;">
-		  <div class="camera-container">
-			<video id="webcamVideo" autoplay playsinline></video>
-			<div class="camera-overlay"></div>
-		  </div>
-		  <canvas id="captureCanvas" width="200" height="200" style="display:none;"></canvas>
-		  <button class="btn-like" style="padding:5px 10px; font-size:12px;" onclick="takePhoto()">📸 Chụp ảnh</button>
-		</div>
-		<button id="btnToggleCam" class="muted" style="margin-top:8px; cursor:pointer; border:1px solid #ddd; background:#fff; border-radius:5px;" onclick="toggleCamera()">📷 Thay đổi ảnh</button>
-		
-		
-		<div class="muted" id="stuMetaId"></div>
-        <div class="muted" id="stuMetaClass" style="margin-top:4px"></div>
-      </div>
-
-      <div style="flex:1; min-width:260px;">
-        <div style="display:flex; gap:10px; align-items:center;">
-          <div style="font-weight:700">Điểm trung bình:</div>
-          <div id="stuAvg" style="font-size:20px;font-weight:800;color:#07324a">—</div>
-          <div class="muted" style="margin-left:8px;">(từ Tuần 1 → Tuần <span id="stuToWeek"></span>)</div>
-        </div>
-
-        <div style="margin-top:10px;">
-          <canvas id="stuChart" height="200"></canvas>
-        </div>
-
-        <div style="margin-top:12px;">
-          <div style="font-weight:700">Nhận xét ngắn:</div>
-          <div id="stuRemark" style="margin-top:6px; font-size:15px; color:#0b2540"></div>
-        </div>
+  <!-- Popup: Random wheel -->
+  <div id="wheelPopup" class="wheel-popup" onclick="if(event.target===this) closeWheel()">
+    <div class="wheel-content">
+      <canvas id="wheelCanvas" width="600" height="600" title="Nhấn để quay"></canvas>
+      <div class="wheel-actions">
+        <button type="button" class="btn-like" id="spinBtn" onclick="spinWheel()">🎡 Quay</button>
+        <button type="button" class="btn-neutral" onclick="closeWheel()">✖ Đóng</button>
       </div>
     </div>
+  </div>
+  <div id="winnerPopup" class="winner-popup" onclick="this.style.display='none'"></div>
 
-    <div style="text-align:right; margin-top:12px;">
-      <button class="btn-like" onclick="closeStudentPopup()">Đóng</button>
+  <!-- Popup: Student detail -->
+  <div id="studentOverlay" class="overlay" onclick="if(event.target===this) closeStudentPopup()">
+    <div class="ranking-modal ranking-modal--student">
+      <div class="ranking-header">
+        <h3 id="stuNameTitle">Thông tin học sinh</h3>
+        <button type="button" class="close-btn" onclick="closeStudentPopup()">✖</button>
+      </div>
+
+      <div class="student-detail-body">
+        <div class="student-detail-side">
+          <div id="stuAvatarLarge"></div>
+
+          <div id="cameraArea" style="display:none; text-align:center;">
+            <div class="camera-container">
+              <video id="webcamVideo" autoplay playsinline></video>
+              <div class="camera-overlay"></div>
+            </div>
+            <canvas id="captureCanvas" width="200" height="200" style="display:none;"></canvas>
+            <button type="button" class="btn-like" style="font-size:0.9rem; padding:6px 12px;" onclick="takePhoto()">📸 Chụp ảnh</button>
+          </div>
+          <button type="button" id="btnToggleCam" class="btn-neutral" style="margin-top:6px; font-size:0.88rem; padding:6px 12px;" onclick="toggleCamera()">📷 Thay đổi ảnh</button>
+
+          <div class="muted" id="stuMetaId"></div>
+          <div class="muted" id="stuMetaClass"></div>
+        </div>
+
+        <div class="student-detail-main">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <strong>Điểm trung bình:</strong>
+            <span id="stuAvg" style="font-size:1.25rem; font-weight:800; color:var(--primary-deep);">—</span>
+            <span class="muted">(từ Tuần 1 → Tuần <span id="stuToWeek"></span>)</span>
+          </div>
+
+          <div class="stu-chart-wrap">
+            <canvas id="stuChart"></canvas>
+          </div>
+
+          <div style="margin-top:12px;">
+            <strong>Nhận xét ngắn:</strong>
+            <div id="stuRemark" style="margin-top:4px; font-size:1rem; color:var(--text-main);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:right; margin-top:12px;">
+        <button type="button" class="btn-like" onclick="closeStudentPopup()">Đóng</button>
+      </div>
     </div>
   </div>
-</div>
 
 <script>
 /* ============================
-  CẤU HÌNH CHUNG
-  ============================ */
+   CẤU HÌNH CHUNG
+   ============================ */
 const scriptUrl = "https://script.google.com/macros/s/AKfycbyJHedBSbEgl4xY9ybquh8sGLtBkybMAQ1k0IPWUrjih0yjmjNjyrTEetewfCm4ehSI/exec";
 let currentClass = "";
 let currentWeek = 1;
-let studentsData = []; // array of rows returned from sheet (including id + name + week cols)
-let chartInstance = null;
+let studentsData = [];
+let rankingChartInstance = null;
+let studentChartInstance = null;
 
 /* ============================
-  HÀM HASH SHA-256 (dùng cho checkP)
-  ============================ */
-async function sha256(message){ const msgBuffer=new TextEncoder().encode(message); const hashBuffer=await crypto.subtle.digest("SHA-256", msgBuffer); const hashArray=Array.from(new Uint8Array(hashBuffer)); return hashArray.map(b=>b.toString(16).padStart(2,"0")).join(""); }
+   TOAST NOTIFICATION
+   ============================ */
+function showToast(message, type = "info", duration = 2600) {
+  const wrap = document.getElementById("toastWrap");
+  if (!wrap) return;
+  const el = document.createElement("div");
+  el.className = "toast" + (type !== "info" ? ` toast--${type}` : "");
+  el.textContent = message;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = "0";
+    el.style.transition = "opacity 0.25s ease";
+    setTimeout(() => el.remove(), 260);
+  }, duration);
+}
 
 /* ============================
-  ĐĂNG NHẬP 
-  ============================ */
-async function attemptLogin(){
+   HÀM HASH SHA-256
+   ============================ */
+async function sha256(message) {
+  const msgBuffer = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* ============================
+   ĐĂNG NHẬP
+   ============================ */
+async function attemptLogin() {
   const pass = document.getElementById("passwordInput").value || "";
-  if(!pass){ showLoginError("Vui lòng nhập mật khẩu"); return; }
-  try{
+  if (!pass) { showLoginError("Vui lòng nhập mật khẩu"); return; }
+  try {
     const resp = await fetch("pw.json");
-    if(!resp.ok){ showLoginError("Không tìm thấy pw.json"); return; }
+    if (!resp.ok) { showLoginError("Không tìm thấy pw.json"); return; }
     const j = await resp.json();
-    const correctHash = j.hash;
     const entered = await sha256(pass);
-    if(entered === correctHash){
-      // success
+    if (entered === j.hash) {
       document.getElementById("loginOverlay").style.display = "none";
       document.getElementById("mainHeader").style.display = "";
       document.getElementById("mainContent").style.display = "";
       document.getElementById("fabTools").style.display = "";
-      // render UI
       renderClassCards();
       populateWeekSelector();
       populateRankingWeek();
-      // select first class automatically
       const first = document.querySelector(".class-item");
-      if(first) first.click();
+      if (first) first.click();
     } else {
       showLoginError("Mật khẩu sai");
     }
-  }catch(e){
+  } catch (e) {
     console.error("Login error:", e);
     showLoginError("Lỗi khi kiểm tra mật khẩu");
   }
 }
 
-function showLoginError(txt){
+function showLoginError(txt) {
   const el = document.getElementById("loginError");
   el.style.display = "block";
   el.textContent = txt;
 }
-function logout(){
-  // đơn giản reload trang để hiện lại login
+
+function logout() {
   window.location.reload();
 }
 
-/* =========== UI INIT =========== */
-// Render class cards etc only after login (renderClassCards called in attemptLogin on success)
+/* ============================
+   FAB THU GỌN / MỞ RỘNG
+   ============================ */
+function toggleFab(forceState) {
+  const fab = document.getElementById("fabTools");
+  const btn = document.getElementById("fabMainBtn");
+  const shouldOpen = typeof forceState === "boolean" ? forceState : !fab.classList.contains("open");
+  fab.classList.toggle("open", shouldOpen);
+  btn.setAttribute("aria-expanded", String(shouldOpen));
+}
 
-/* =========== class cards =========== */
+/* ============================
+   DANH SÁCH LỚP & TUẦN
+   ============================ */
+const classes = ["3A", "3B", "4A", "4B", "4C4", "5A", "5B", "5C4"];
 
-
-const classes = ["3A","3B","4A","4B","4C4","5A","5B","5C4"];
-function renderClassCards(){
+function renderClassCards() {
   const grid = document.getElementById("classGrid");
   grid.innerHTML = "";
-  classes.forEach(c=>{
-    const el = document.createElement("div");
+  classes.forEach(c => {
+    const el = document.createElement("button");
+    el.type = "button";
     el.className = "class-item";
     el.textContent = c;
     el.onclick = () => {
-      document.querySelectorAll(".class-item").forEach(x=>x.classList.remove("active"));
+      document.querySelectorAll(".class-item").forEach(x => x.classList.remove("active"));
       el.classList.add("active");
       selectClass(c);
     };
@@ -586,818 +1331,919 @@ function renderClassCards(){
   });
 }
 
-/* =========== week selector =========== */
-function populateWeekSelector(){
+function populateWeekSelector() {
   const sel = document.getElementById("weekSelector");
   sel.innerHTML = "";
-  for(let i=1;i<=35;i++){
-    const opt=document.createElement("option"); opt.value=i; opt.textContent=`Tuần ${i}`;
+  for (let i = 1; i <= 35; i++) {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `Tuần ${i}`;
     sel.appendChild(opt);
   }
   sel.value = 1;
   currentWeek = 1;
 }
-function populateRankingWeek(){
+
+function populateRankingWeek() {
   const sel = document.getElementById("rankingWeek");
   sel.innerHTML = "";
-  for(let i=1;i<=35;i++){
-    const opt=document.createElement("option"); opt.value=i; opt.textContent=`Tuần ${i}`;
+  for (let i = 1; i <= 35; i++) {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `Tuần ${i}`;
     sel.appendChild(opt);
   }
   sel.value = 1;
 }
 
-/* =========== select class & load students =========== */
 function avatarSrcCandidates(className, id) {
-  // trả về các đường dẫn thử theo thứ tự ưu tiên
-  // giả sử file đặt tên theo id, không có tiền tố zero-pad
-  const exts = ['jpg', 'png', 'webp'];
+  const exts = ["jpg", "png", "webp"];
   const base = `hs/${encodeURIComponent(className)}/${encodeURIComponent(String(id))}`;
   return exts.map(ext => `${base}.${ext}`);
 }
 
+function attachAvatarWithFallback(container, className, id, name) {
+  container.innerHTML = "";
+  const initialsDiv = document.createElement("div");
+  initialsDiv.className = "initials";
+  initialsDiv.style.background = randomColorForName(name);
+  initialsDiv.textContent = initials(name);
+  container.appendChild(initialsDiv);
 
-async function selectClass(className){
+  const imgEl = document.createElement("img");
+  imgEl.alt = name;
+  imgEl.decoding = "async";
+  imgEl.style.display = "none";
+
+  const candidates = avatarSrcCandidates(className, id);
+  let attempt = 0;
+
+  function tryNextSrc() {
+    if (attempt >= candidates.length) return;
+    imgEl.onload = function () {
+      imgEl.style.display = "block";
+      if (container.contains(initialsDiv)) container.removeChild(initialsDiv);
+      if (!container.contains(imgEl)) container.appendChild(imgEl);
+    };
+    imgEl.onerror = function () {
+      imgEl.onload = imgEl.onerror = null;
+      tryNextSrc();
+    };
+    imgEl.src = candidates[attempt++];
+  }
+  tryNextSrc();
+}
+
+async function selectClass(className) {
   currentClass = className;
   await loadStudents();
 }
 
-async function loadStudents(){
-  if(!currentClass) return;
-  document.getElementById("studentList").innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px"><div class="loader"></div></div>';
-  try{
-    let res = await fetch(`${scriptUrl}?class=${encodeURIComponent(currentClass)}`);
-    if(!res.ok){
+async function loadStudents() {
+  if (!currentClass) return;
+  const listEl = document.getElementById("studentList");
+  listEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px"><div class="loader"></div></div>';
+  try {
+    const res = await fetch(`${scriptUrl}?class=${encodeURIComponent(currentClass)}`);
+    if (!res.ok) {
       const text = await res.text();
       console.error("GET failed:", res.status, res.statusText, text);
-      document.getElementById("studentList").innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#c00">Lỗi khi tải dữ liệu: ${res.status} ${res.statusText}</div>`;
+      listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#b91c1c;font-weight:700;">Lỗi khi tải dữ liệu: ${res.status} ${res.statusText}</div>`;
       return;
     }
-    let data = await res.json();
-    // expect header + rows
-    studentsData = data.slice(1);
+    const data = await res.json();
+    studentsData = Array.isArray(data) ? data.slice(1) : [];
     renderStudents();
-  }catch(e){
+  } catch (e) {
     console.error("Fetch error:", e);
-    document.getElementById("studentList").innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#c00">Không tải được dữ liệu — kiểm tra console (F12).</div>';
+    listEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#b91c1c;font-weight:700;">Không tải được dữ liệu — kiểm tra kết nối mạng hoặc Console (F12).</div>';
   }
 }
 
-	/* =========== render student cards =========== */
+/* ============================
+   RENDER THẺ HỌC SINH
+   ============================ */
 function renderStudents() {
   const wrap = document.getElementById("studentList");
   wrap.innerHTML = "";
 
   if (!studentsData || studentsData.length === 0) {
-    wrap.innerHTML = `
-      <div style="grid-column:1/-1;text-align:center;padding:30px" class="muted">
-        Không có học sinh trong lớp
-      </div>`;
+    wrap.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px" class="muted">Không có học sinh trong lớp</div>';
     return;
   }
 
   studentsData.forEach(row => {
     const id = row[0];
-    const name = row[1];
+    const name = String(row[1] ?? "");
     const weekIdx = 2 + (currentWeek - 1);
     const weekScore = (row[weekIdx] !== undefined && row[weekIdx] !== "") ? Number(row[weekIdx]) : 0;
     const total = (row[row.length - 1] !== undefined && row[row.length - 1] !== "") ? Number(row[row.length - 1]) : null;
 
     const card = document.createElement("div");
-    card.className = "student-card card";
+    card.className = "student-card";
 
-    // AVATAR: cố gắng load ảnh từ hs/<class>/<id>.(jpg|png|webp). Nếu không có => hiển thị chữ cái
     const avatar = document.createElement("div");
     avatar.className = "avatar";
+    avatar.title = "Xem chi tiết học sinh";
+    attachAvatarWithFallback(avatar, currentClass, id, name);
+    avatar.onclick = () => openStudentPopup(id);
 
-    const initialsDiv = document.createElement("div");
-    initialsDiv.className = "initials";
-    initialsDiv.style.background = randomColorForName(name);
-    initialsDiv.textContent = initials(name);
-
-    // tạo thẻ img nhưng chưa append ngay — sẽ append nếu load thành công
-    const imgEl = document.createElement("img");
-    imgEl.alt = name;
-    imgEl.style.display = "none"; // ẩn trước khi load thành công
-
-    // thử các đường dẫn khả dĩ
-    const candidates = avatarSrcCandidates(currentClass, id);
-    let attempt = 0;
-
-    function tryNextSrc() {
-      if (attempt >= candidates.length) {
-        // không tìm thấy file => giữ initials (không có ảnh)
-        if (!avatar.contains(initialsDiv)) avatar.appendChild(initialsDiv);
-        return;
-      }
-      const src = candidates[attempt++];
-      imgEl.src = src;
-      // khi load thành công
-      imgEl.onload = function () {
-        imgEl.style.display = "block";
-        // đảm bảo kích thước và bo tròn bằng CSS; thay initial nếu có
-        if (avatar.contains(initialsDiv)) avatar.removeChild(initialsDiv);
-        if (!avatar.contains(imgEl)) avatar.appendChild(imgEl);
-      };
-      // nếu lỗi, thử tiếp ext tiếp theo
-      imgEl.onerror = function () {
-        // tránh loop vô hạn: xóa handler cũ trước khi thử tiếp
-        imgEl.onload = imgEl.onerror = null;
-        tryNextSrc();
-      };
-      // start tải tự động (gán src ở trên sẽ kích hoạt)
-    }
-
-    // bắt đầu thử
-    tryNextSrc();
-
-	avatar.style.cursor = "pointer";
-	avatar.onclick = () => openStudentPopup(id);
-
-    // Thông tin học sinh
     const info = document.createElement("div");
     info.className = "student-info";
 
     const nm = document.createElement("div");
     nm.className = "student-name";
     nm.textContent = name;
+    nm.onclick = () => openStudentPopup(id);
 
     const meta = document.createElement("div");
     meta.className = "student-meta";
-    meta.innerHTML = `
-      Tuần ${currentWeek}: 
-      <strong class="score-cell" data-id="${id}">${weekScore}</strong>
-      ${total !== null ? ` · Tổng: <strong>${total}</strong>` : ""}
-    `;
+
+    const weekSpan = document.createElement("span");
+    weekSpan.append(`Tuần ${currentWeek}: `);
+    const weekStrong = document.createElement("strong");
+    weekStrong.className = "score-cell";
+    weekStrong.dataset.id = String(id);
+    weekStrong.textContent = String(weekScore);
+    weekSpan.appendChild(weekStrong);
+    meta.appendChild(weekSpan);
+
+    if (total !== null) {
+      const totalSpan = document.createElement("span");
+      totalSpan.append("· Tổng: ");
+      const totalStrong = document.createElement("strong");
+      totalStrong.className = "total-cell";
+      totalStrong.dataset.id = String(id);
+      totalStrong.textContent = String(total);
+      totalSpan.appendChild(totalStrong);
+      meta.appendChild(totalSpan);
+    }
 
     info.appendChild(nm);
     info.appendChild(meta);
 
-    // Actions
     const actions = document.createElement("div");
     actions.className = "student-actions";
 
     const likeBtn = document.createElement("button");
+    likeBtn.type = "button";
     likeBtn.className = "btn-like";
-    likeBtn.innerHTML = "👍";
+    likeBtn.title = "Cộng 1 điểm";
+    likeBtn.textContent = "👍";
     likeBtn.onclick = () => updatePointWeek(id, 1, likeBtn);
 
     const dislikeBtn = document.createElement("button");
+    dislikeBtn.type = "button";
     dislikeBtn.className = "btn-dislike";
-    dislikeBtn.innerHTML = "👎";
+    dislikeBtn.title = "Trừ 1 điểm";
+    dislikeBtn.textContent = "👎";
     dislikeBtn.onclick = () => updatePointWeek(id, -1, dislikeBtn);
 
     actions.appendChild(likeBtn);
     actions.appendChild(dislikeBtn);
 
-    // build card
     card.appendChild(avatar);
     card.appendChild(info);
     card.appendChild(actions);
-
     wrap.appendChild(card);
   });
 }
 
-
-
-/* =========== helper utilities =========== */
-function initials(name){
-  const parts = name.trim().split(/\s+/);
-  if(parts.length===1) return parts[0].slice(0,2).toUpperCase();
-  return (parts[0][0] + parts[parts.length-1][0]).toUpperCase();
+/* ============================
+   TIỆN ÍCH
+   ============================ */
+function initials(name) {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
-function randomColorForName(name){
+
+function randomColorForName(name) {
   let h = 0;
-  for(let i=0;i<name.length;i++) h = (h*31 + name.charCodeAt(i)) % 360;
-  return `hsl(${h}, 75%, 45%)`;
+  const s = String(name || "");
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360;
+  return `hsl(${h}, 68%, 40%)`;
 }
 
-/* =========== copy students =========== */
-async function copyStudents(){
-  if(!currentClass){ alert("Vui lòng chọn lớp"); return; }
-  try{
-    let res = await fetch(`${scriptUrl}?class=${encodeURIComponent(currentClass)}`);
-    let data = await res.json();
-    let rows = data.slice(1);
-    let text = rows.map(r=>r[1]).join("\r\n");
+/* ============================
+   COPY & LÀM MỚI
+   ============================ */
+async function copyStudents() {
+  if (!currentClass) { showToast("Vui lòng chọn lớp trước!", "warn"); return; }
+  if (!studentsData || studentsData.length === 0) {
+    showToast("Chưa có dữ liệu học sinh để copy.", "warn");
+    return;
+  }
+  try {
+    const text = studentsData.map(r => r[1]).join("\r\n");
     await navigator.clipboard.writeText(text);
-    alert("Đã copy danh sách — dán vào Excel được!");
-  }catch(e){ alert("Không thể copy: "+e.message) }
+    showToast(`Đã copy ${studentsData.length} học sinh — dán vào Excel được!`, "success");
+  } catch (e) {
+    showToast("Không thể copy: " + e.message, "error");
+  }
 }
-function refreshStudents(){ if(currentClass) loadStudents(); }
 
-	/* =========== update point (week) =========== */
-	async function updatePointWeek(id, delta, btnEl) {
-	  if (!currentClass) {
-		alert("Chọn lớp trước");
-		return;
-	  }
+function refreshStudents() {
+  if (currentClass) loadStudents();
+}
 
-	  // Hiệu ứng nhấn nút
-	  btnEl.animate(
-		[{ transform: "scale(1)" }, { transform: "scale(0.9)" }, { transform: "scale(1)" }],
-		{ duration: 200 }
-	  );
+/* ============================
+   CẬP NHẬT ĐIỂM TUẦN (+ hoàn tác khi lỗi)
+   ============================ */
+async function updatePointWeek(id, delta, btnEl) {
+  if (!currentClass) {
+    showToast("Vui lòng chọn lớp trước!", "warn");
+    return;
+  }
 
-	  // Tìm đúng phần tử điểm tuần theo ID
-	  const scoreCell = document.querySelector(`.score-cell[data-id="${id}"]`);
-	  if (!scoreCell) return;
+  const key = String(id).trim();
+  const scoreCell = Array.from(document.querySelectorAll(".score-cell")).find(el => el.dataset.id.trim() === key);
+  const totalCell = Array.from(document.querySelectorAll(".total-cell")).find(el => el.dataset.id.trim() === key);
+  if (!scoreCell) return;
 
-	  // Lấy thẻ chứa dòng tổng điểm (strong thứ 2 trong .student-meta)
-	  const metaDiv = scoreCell.closest(".student-meta");
-	  const totalStrong = metaDiv.querySelectorAll("strong")[1]; // strong đầu tiên là tuần, thứ 2 là tổng
+  const weekAtClick = currentWeek;
+  const classAtClick = currentClass;
+  const oldWeek = parseInt(scoreCell.textContent, 10) || 0;
+  const oldTotal = totalCell ? (parseInt(totalCell.textContent, 10) || 0) : null;
 
-	  // Cập nhật điểm tuần trên giao diện
-	  const oldWeek = parseInt(scoreCell.textContent) || 0;
-	  const newWeek = oldWeek + delta;
-	  scoreCell.textContent = newWeek;
+  // Cập nhật tạm trên UI
+  scoreCell.textContent = String(oldWeek + delta);
+  if (totalCell && oldTotal !== null) totalCell.textContent = String(oldTotal + delta);
 
-	  // Cập nhật tổng điểm nếu có
-	  if (totalStrong) {
-		const oldTotal = parseInt(totalStrong.textContent) || 0;
-		totalStrong.textContent = oldTotal + delta;
-	  }
+  // Đồng bộ studentsData
+  const idx = studentsData.findIndex(r => String(r[0]).trim() === key);
+  const weekIdx = 2 + (weekAtClick - 1);
+  const totalIdx = idx !== -1 ? studentsData[idx].length - 1 : -1;
+  const oldDataWeek = idx !== -1 ? (Number(studentsData[idx][weekIdx]) || 0) : 0;
+  const oldDataTotal = idx !== -1 ? (Number(studentsData[idx][totalIdx]) || 0) : 0;
+  if (idx !== -1) {
+    studentsData[idx][weekIdx] = oldDataWeek + delta;
+    studentsData[idx][totalIdx] = oldDataTotal + delta;
+  }
 
-	  // 🔹 Cập nhật lại dữ liệu trong studentsData (để Leaderboard dùng đúng giá trị)
-	  if (Array.isArray(studentsData)) {
-		const idx = studentsData.findIndex(r => String(r[0]).trim() === String(id).trim());
-		if (idx !== -1) {
-		  const weekIdx = 2 + (currentWeek - 1);
-		  const totalIdx = studentsData[idx].length - 1;
+  // Highlight + hiệu ứng bay lên
+  scoreCell.style.backgroundColor = delta > 0 ? "rgba(22,163,74,0.22)" : "rgba(220,38,38,0.22)";
+  setTimeout(() => { scoreCell.style.backgroundColor = "transparent"; }, 450);
 
-		  const oldW = Number(studentsData[idx][weekIdx]) || 0;
-		  const oldT = Number(studentsData[idx][totalIdx]) || 0;
+  const fx = document.createElement("div");
+  fx.textContent = delta > 0 ? "+1" : "-1";
+  fx.className = "fx-score";
+  fx.style.color = delta > 0 ? "#15803d" : "#dc2626";
+  const rect = btnEl.getBoundingClientRect();
+  fx.style.left = rect.left + rect.width / 2 + "px";
+  fx.style.top = rect.top - 8 + "px";
+  document.body.appendChild(fx);
+  setTimeout(() => fx.remove(), 800);
 
-		  studentsData[idx][weekIdx] = oldW + delta;
-		  studentsData[idx][totalIdx] = oldT + delta;
-		}
-	  }
+  // Gửi lên Google Sheet
+  try {
+    const formData = new FormData();
+    formData.append("id", id);
+    formData.append("action", delta > 0 ? "like" : "dislike");
+    formData.append("class", classAtClick);
+    formData.append("week", weekAtClick);
 
-	  // Hiệu ứng sáng nhẹ (highlight)
-	  scoreCell.style.transition = "background 0.4s";
-	  scoreCell.style.background = delta > 0 ? "rgba(0,255,0,0.2)" : "rgba(255,0,0,0.2)";
-	  setTimeout(() => (scoreCell.style.background = "transparent"), 400);
+    const res = await fetch(scriptUrl, { method: "POST", body: formData });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const txt = await res.text();
+    console.log("Đã cập nhật Google Sheet:", txt);
+  } catch (err) {
+    console.warn("Không thể gửi dữ liệu:", err);
+    // Hoàn tác lại UI & dữ liệu để tránh lệch Google Sheet
+    if (idx !== -1) {
+      studentsData[idx][weekIdx] = oldDataWeek;
+      studentsData[idx][totalIdx] = oldDataTotal;
+    }
+    if (currentClass === classAtClick && currentWeek === weekAtClick) {
+      scoreCell.textContent = String(oldWeek);
+      if (totalCell && oldTotal !== null) totalCell.textContent = String(oldTotal);
+    }
+    showToast("Lỗi lưu điểm lên Google Sheet — đã hoàn tác!", "error", 3600);
+  }
+}
 
-	  // Hiệu ứng +1 / -1 bay lên
-	  const fx = document.createElement("div");
-	  fx.textContent = delta > 0 ? "+1" : "-1";
-	  fx.className = "fx-score";
-	  fx.style.color = delta > 0 ? "limegreen" : "red";
-	  const rect = btnEl.getBoundingClientRect();
-	  fx.style.left = rect.left + window.scrollX + rect.width / 2 + "px";
-	  fx.style.top = rect.top + window.scrollY - 10 + "px";
-	  document.body.appendChild(fx);
-	  setTimeout(() => fx.remove(), 800);
-
-	  // Gửi dữ liệu lên Google Sheet (ngầm, không reload)
-	  try {
-		const formData = new FormData();
-		formData.append("id", id);
-		formData.append("action", delta > 0 ? "like" : "dislike");
-		formData.append("class", currentClass);
-		formData.append("week", currentWeek);
-
-		fetch(scriptUrl, { method: "POST", body: formData })
-		  .then(res => res.text())
-		  .then(txt => console.log("Đã cập nhật Google Sheet:", txt))
-		  .catch(err => console.warn("Không thể gửi dữ liệu:", err));
-	  } catch (e) {
-		console.error("Lỗi khi gửi dữ liệu:", e);
-	  }
-	}
-
-/* =========== set current week =========== */
-function setCurrentWeek(v){
-  currentWeek = parseInt(v);
+function setCurrentWeek(v) {
+  currentWeek = parseInt(v, 10) || 1;
   renderStudents();
 }
 
 /* ============================
-  RANKING
-  ============================ */
-function openRanking(){
-  if(!currentClass){ alert("Vui lòng chọn lớp trước"); return; }
+   BẢNG XẾP HẠNG (Chart.js)
+   ============================ */
+function openRanking() {
+  if (!currentClass) { showToast("Vui lòng chọn lớp trước!", "warn"); return; }
   document.getElementById("rankingOverlay").style.display = "flex";
   document.getElementById("rankingMode").value = "week";
   document.getElementById("rankingWeek").value = currentWeek;
   renderRanking();
 }
-function closeRanking(){ document.getElementById("rankingOverlay").style.display="none"; }
 
-	/* =========== renderRanking (full class + huy chương đúng vị trí + cuộn dọc) =========== */
-	async function renderRanking() {
-	  if (!currentClass) return;
-	  const mode = document.getElementById("rankingMode").value;
-	  const weekSel = parseInt(document.getElementById("rankingWeek").value);
-	  if (!studentsData || studentsData.length === 0) await loadStudents();
-
-	  const list = studentsData.map(row => {
-		const name = row[1];
-		let score = 0;
-		if (mode === 'week') {
-		  const idx = 2 + (weekSel - 1);
-		  score = row[idx] !== undefined && row[idx] !== "" ? Number(row[idx]) : 0;
-		} else {
-		  const last = row[row.length - 1];
-		  score = last !== undefined && last !== "" ? Number(last) : 0;
-		}
-		return { name, score };
-	  });
-
-	  list.sort((a, b) => b.score - a.score);
-
-	  const rankingBody = document.querySelector(".ranking-body");
-	  rankingBody.innerHTML = `
-		<div class="ranking-chart-scroll">
-		  <canvas id="rankingChart"></canvas>
-		</div>
-	  `;
-
-	  const ctx = document.getElementById("rankingChart").getContext("2d");
-	  if (window.chartInstance) window.chartInstance.destroy();
-
-	  const labels = list.map(t => t.name);
-	  const dataVals = list.map(t => t.score);
-	  const bgColors = list.map((t, i) =>
-		i === 0 ? "#FFD54A" :
-		i === 1 ? "#C0C0C0" :
-		i === 2 ? "#FFB26B" :
-		"rgba(33,150,243,0.8)"
-	  );
-
-	  const medalPlugin = {
-		id: "medalLabels",
-		afterDatasetsDraw(chart) {
-		  const { ctx } = chart;
-		  ctx.save();
-		  ctx.font = "20px Segoe UI Emoji";
-		  ctx.textBaseline = "middle";
-		  ctx.textAlign = "left";
-
-		  chart.getDatasetMeta(0).data.forEach((bar, i) => {
-			let medal = "";
-			if (i === 0) medal = "🥇";
-			else if (i === 1) medal = "🥈";
-			else if (i === 2) medal = "🥉";
-			if (medal) ctx.fillText(medal, bar.x + 10, bar.y);
-		  });
-
-		  ctx.restore();
-		}
-	  };
-
-	  // Biểu đồ tự giãn chiều cao theo số lượng học sinh
-	  const chartHeight = Math.max(400, list.length * 40);
-	  document.getElementById("rankingChart").style.height = chartHeight + "px";
-
-	  window.chartInstance = new Chart(ctx, {
-		type: "bar",
-		data: {
-		  labels,
-		  datasets: [{
-			label: "Điểm",
-			data: dataVals,
-			backgroundColor: bgColors,
-			borderRadius: 8,
-			barPercentage: 0.7,
-			categoryPercentage: 0.9
-		  }]
-		},
-		options: {
-		  indexAxis: "y",
-		  responsive: true,
-		  maintainAspectRatio: false,
-		  layout: { padding: { right: 50 } },
-		  scales: {
-			x: {
-			  beginAtZero: true,
-			  grid: { color: "rgba(0,0,0,0.05)" },
-			  ticks: { color: "#333", precision: 0 }
-			},
-			y: {
-			  grid: { display: false },
-			  ticks: { color: "#111", font: { size: 14, weight: "600" }, padding: 6 }
-			}
-		  },
-		  plugins: {
-			legend: { display: false },
-			tooltip: {
-			  callbacks: {
-				title: ctx => `${ctx[0].label}`,
-				label: ctx => `Điểm: ${ctx.raw}`
-			  }
-			}
-		  },
-		  animation: { duration: 1000, easing: "easeOutQuart" }
-		},
-		plugins: [medalPlugin]
-	  });
-	}
-
-/* ============================
-  WHEEL + FIREWORKS + WINNER
-  ============================ */
-
-/* ============================
-  TIMER
-  ============================ */
-let ringCircle = document.querySelector(".progress-ring__circle");
-let totalTime = 0, remainingSeconds = 0, timerInterval = null, isPaused=false;
-let audioTimeout = null;
-
-function openTimer(){ document.getElementById("timerPopup").style.display = "flex"; resetTimer(); }
-function closeTimer(){ document.getElementById("timerPopup").style.display = "none"; clearInterval(timerInterval); if(audioTimeout) audioTimeout.pause(); }
-
-function updateDisplay(){
-  const d = document.getElementById("timerDisplay");
-  const mm = Math.floor(remainingSeconds/60);
-  const ss = remainingSeconds%60;
-  d.textContent = `${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
-}
-function updateRing(){
-  if(!ringCircle) ringCircle = document.querySelector(".progress-ring__circle");
-  if(!ringCircle) return;
-  const r = 100; const circumference = 2*Math.PI*r;
-  const offset = totalTime===0? circumference : circumference - (remainingSeconds/totalTime)*circumference;
-  ringCircle.style.strokeDasharray = circumference;
-  ringCircle.style.strokeDashoffset = offset;
-  const percent = totalTime===0?0: remainingSeconds/totalTime;
-  if(percent>0.5) ringCircle.style.stroke = "#00e676";
-  else if(percent>0.2) ringCircle.style.stroke = "#ffeb3b";
-  else ringCircle.style.stroke = "#ff1744";
+function closeRanking() {
+  document.getElementById("rankingOverlay").style.display = "none";
 }
 
-function startTimer(){
-  const min = parseInt(document.getElementById("minutesInput").value) || 0;
-  const sec = parseInt(document.getElementById("secondsInput").value) || 0;
-  totalTime = min*60 + sec;
-  if(remainingSeconds===0 || (!isPaused && remainingSeconds!==totalTime)) remainingSeconds = totalTime;
-  if(remainingSeconds<=0){ alert("Nhập thời gian hợp lệ"); return; }
-  isPaused=false; clearInterval(timerInterval);
-  timerInterval = setInterval(()=>{
-    if(!isPaused){
-      remainingSeconds--; updateDisplay(); updateRing();
-      if(remainingSeconds<=0){ clearInterval(timerInterval); showTimeoutAlert(); }
+async function renderRanking() {
+  if (!currentClass) return;
+  const mode = document.getElementById("rankingMode").value;
+  const weekSel = parseInt(document.getElementById("rankingWeek").value, 10) || 1;
+  document.getElementById("rankingWeek").style.display = mode === "week" ? "" : "none";
+  document.getElementById("rankingWeekLabel").style.display = mode === "week" ? "" : "none";
+
+  if (!studentsData || studentsData.length === 0) await loadStudents();
+
+  const list = studentsData.map(row => {
+    const name = String(row[1] ?? "");
+    let score = 0;
+    if (mode === "week") {
+      const idx = 2 + (weekSel - 1);
+      score = (row[idx] !== undefined && row[idx] !== "") ? Number(row[idx]) : 0;
+    } else {
+      const last = row[row.length - 1];
+      score = (last !== undefined && last !== "") ? Number(last) : 0;
     }
-  },1000);
-}
-function pauseTimer(){ isPaused = !isPaused; }
-function resetTimer(){ clearInterval(timerInterval); isPaused=false; const m=document.getElementById("minutesInput").value||0; const s=document.getElementById("secondsInput").value||0; totalTime = Number(m)*60+Number(s); remainingSeconds = totalTime; updateDisplay(); updateRing(); }
+    return { name, score };
+  });
 
-function showTimeoutAlert(){
-  const div = document.createElement("div"); div.textContent = "⏰ Hết thời gian!"; div.style.cssText="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:36px;background:#ff3d00;color:#fff;padding:24px;border-radius:12px;z-index:99999";
-  document.body.appendChild(div);
-  audioTimeout = new Audio("sound/alarm.mp3");
-  audioTimeout.play();
-  triggerFireworks();
-  setTimeout(()=>{ div.remove(); }, 4000);
+  list.sort((a, b) => b.score - a.score);
+
+  // Đặt chiều cao trên wrapper thay vì canvas để Chart.js tính đúng khi resize
+  const chartHeight = Math.max(360, list.length * 40);
+  const wrap = document.getElementById("rankingChartWrap");
+  wrap.style.height = chartHeight + "px";
+
+  const ctx = document.getElementById("rankingChart").getContext("2d");
+  if (rankingChartInstance) {
+    rankingChartInstance.destroy();
+    rankingChartInstance = null;
+  }
+
+  const labels = list.map(t => t.name);
+  const dataVals = list.map(t => t.score);
+  const bgColors = list.map((_, i) =>
+    i === 0 ? "#eab308" :
+    i === 1 ? "#94a3b8" :
+    i === 2 ? "#f97316" :
+    "rgba(2, 132, 199, 0.85)"
+  );
+
+  const medalPlugin = {
+    id: "medalLabels",
+    afterDatasetsDraw(chart) {
+      const { ctx: c } = chart;
+      c.save();
+      c.font = "20px Segoe UI Emoji, Apple Color Emoji, sans-serif";
+      c.textBaseline = "middle";
+      c.textAlign = "left";
+      chart.getDatasetMeta(0).data.forEach((bar, i) => {
+        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "";
+        if (medal) c.fillText(medal, bar.x + 8, bar.y);
+      });
+      c.restore();
+    }
+  };
+
+  rankingChartInstance = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [{
+        label: "Điểm",
+        data: dataVals,
+        backgroundColor: bgColors,
+        borderRadius: 8,
+        barPercentage: 0.72,
+        categoryPercentage: 0.88
+      }]
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: { padding: { right: 44 } },
+      scales: {
+        x: {
+          beginAtZero: true,
+          grid: { color: "rgba(15,23,42,0.08)" },
+          ticks: { color: "#0f172a", precision: 0, font: { weight: "700" } }
+        },
+        y: {
+          grid: { display: false },
+          ticks: { color: "#0f172a", font: { size: 13, weight: "700" }, padding: 6 }
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: items => `${items[0].label}`,
+            label: item => `Điểm: ${item.raw}`
+          }
+        }
+      },
+      animation: { duration: 600, easing: "easeOutQuart" }
+    },
+    plugins: [medalPlugin]
+  });
 }
 
 /* ============================
-  DOM ready: show login overlay first (login overlay already visible by default)
-  ============================ */
-document.addEventListener("DOMContentLoaded", () => {
-  // login overlay visible; main content hidden until successful login.
-  // If you want to bypass login during testing, call attemptLogin() manually in console.
-});
+   PHÁO HOA (chỉ chạy khi có hạt)
+   ============================ */
+const fireworksCanvas = document.getElementById("fireworksCanvas");
+const fCtx = fireworksCanvas.getContext("2d");
+let fireworks = [];
+let fireworksRaf = null;
 
-	let wheelCanvas, ctx, studentsForWheel = [], startAngle = 0, arc = 0, spinTimeout = null;
-	let spinAngleStart = 0, spinTime = 0, spinTimeTotal = 0;
-	let audioSpin = null;
-	let selectedIndex = -1; // -1: chưa chọn
+function resizeFireworks() {
+  fireworksCanvas.width = window.innerWidth;
+  fireworksCanvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeFireworks);
+resizeFireworks();
 
-	function openWheel() {
-	  if (!studentsData || studentsData.length === 0) { alert("Vui lòng chọn lớp trước!"); return; }
-	  studentsForWheel = studentsData.map(r => r[1]);
-	  arc = Math.PI * 2 / studentsForWheel.length;
-	  document.getElementById("wheelPopup").style.display = "flex";
-	  document.getElementById("winnerPopup").style.display = "none";
-	  wheelCanvas = document.getElementById("wheelCanvas");
-	  ctx = wheelCanvas.getContext("2d");
-	  drawWheel();
-	  wheelCanvas.onclick = chooseStudentByClick;
-	}
-	function closeWheel() {
-	  document.getElementById("wheelPopup").style.display = "none";
-	  document.getElementById("winnerPopup").style.display = "none";
-	  clearTimeout(spinTimeout); if (audioSpin) audioSpin.pause();
-	}
-		// ---------------- Helper: normalize góc về [0, 2PI)
-	function normalizeAngle(a){
-	  const TWO = Math.PI * 2;
-	  a = a % TWO;
-	  if (a < 0) a += TWO;
-	  return a;
-	}
+function createFirework(x, y) {
+  const colors = ["#ef4444", "#facc15", "#22c55e", "#38bdf8", "#c084fc"];
+  for (let i = 0; i < 32; i++) {
+    fireworks.push({
+      x, y,
+      radius: Math.random() * 3.5 + 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      angle: Math.random() * Math.PI * 2,
+      speed: Math.random() * 4.5 + 2,
+      life: 100
+    });
+  }
+  if (!fireworksRaf) drawFireworks();
+}
 
-		
+function drawFireworks() {
+  fCtx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+  for (let i = fireworks.length - 1; i >= 0; i--) {
+    const f = fireworks[i];
+    f.x += Math.cos(f.angle) * f.speed;
+    f.y += Math.sin(f.angle) * f.speed;
+    f.speed *= 0.98;
+    f.life -= 2;
+    fCtx.globalAlpha = Math.max(0, f.life / 100);
+    fCtx.beginPath();
+    fCtx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+    fCtx.fillStyle = f.color;
+    fCtx.fill();
+    if (f.life <= 0) fireworks.splice(i, 1);
+  }
+  fCtx.globalAlpha = 1;
+  if (fireworks.length > 0) {
+    fireworksRaf = requestAnimationFrame(drawFireworks);
+  } else {
+    fireworksRaf = null;
+    fCtx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+  }
+}
+
+function triggerFireworks() {
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => {
+      createFirework(cx + (Math.random() - 0.5) * 260, cy + (Math.random() - 0.5) * 140);
+    }, i * 180);
+  }
+}
+
+/* ============================
+   ĐỒNG HỒ ĐẾM NGƯỢC
+   ============================ */
+const ringCircle = document.querySelector(".progress-ring__circle");
+const TIMER_RADIUS = 98;
+const TIMER_CIRC = 2 * Math.PI * TIMER_RADIUS;
+let totalTime = 0, remainingSeconds = 0, timerInterval = null, isPaused = false, audioTimeout = null;
+
+function openTimer() {
+  document.getElementById("timerPopup").style.display = "flex";
+  resetTimer();
+}
+
+function closeTimer() {
+  document.getElementById("timerPopup").style.display = "none";
+  clearInterval(timerInterval);
+  timerInterval = null;
+  if (audioTimeout) { audioTimeout.pause(); audioTimeout.currentTime = 0; }
+}
+
+function updateDisplay() {
+  const d = document.getElementById("timerDisplay");
+  const mm = Math.floor(Math.max(0, remainingSeconds) / 60);
+  const ss = Math.max(0, remainingSeconds) % 60;
+  d.textContent = `${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+}
+
+function updateRing() {
+  if (!ringCircle) return;
+  ringCircle.style.strokeDasharray = TIMER_CIRC;
+  const percent = totalTime === 0 ? 0 : Math.max(0, remainingSeconds / totalTime);
+  ringCircle.style.strokeDashoffset = TIMER_CIRC * (1 - percent);
+  if (percent > 0.5) ringCircle.style.stroke = "#16a34a";
+  else if (percent > 0.2) ringCircle.style.stroke = "#eab308";
+  else ringCircle.style.stroke = "#dc2626";
+}
+
+function startTimer() {
+  if (timerInterval && isPaused) {
+    isPaused = false;
+    document.getElementById("pauseTimerBtn").textContent = "⏸ Tạm dừng";
+    return;
+  }
+  if (timerInterval) return;
+
+  const min = Math.max(0, parseInt(document.getElementById("minutesInput").value, 10) || 0);
+  const sec = Math.max(0, Math.min(59, parseInt(document.getElementById("secondsInput").value, 10) || 0));
+  totalTime = min * 60 + sec;
+  if (totalTime <= 0) { showToast("Nhập thời gian hợp lệ!", "warn"); return; }
+  remainingSeconds = totalTime;
+  isPaused = false;
+  document.getElementById("pauseTimerBtn").textContent = "⏸ Tạm dừng";
+  updateDisplay();
+  updateRing();
+
+  timerInterval = setInterval(() => {
+    if (!isPaused) {
+      remainingSeconds--;
+      updateDisplay();
+      updateRing();
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        showTimeoutAlert();
+      }
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  if (!timerInterval) return;
+  isPaused = !isPaused;
+  document.getElementById("pauseTimerBtn").textContent = isPaused ? "▶ Tiếp tục" : "⏸ Tạm dừng";
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  isPaused = false;
+  if (audioTimeout) { audioTimeout.pause(); audioTimeout.currentTime = 0; }
+  document.getElementById("pauseTimerBtn").textContent = "⏸ Tạm dừng";
+  const m = Math.max(0, parseInt(document.getElementById("minutesInput").value, 10) || 0);
+  const s = Math.max(0, Math.min(59, parseInt(document.getElementById("secondsInput").value, 10) || 0));
+  totalTime = m * 60 + s;
+  remainingSeconds = totalTime;
+  updateDisplay();
+  updateRing();
+}
+
+function showTimeoutAlert() {
+  const div = document.createElement("div");
+  div.textContent = "⏰ Hết thời gian!";
+  div.style.cssText = "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;background:#dc2626;color:#fff;padding:22px 32px;border-radius:16px;border:3px solid #fde047;z-index:10002;box-shadow:0 16px 40px rgba(0,0,0,0.35);cursor:pointer;";
+  div.onclick = () => div.remove();
+  document.body.appendChild(div);
+  try {
+    audioTimeout = new Audio("sound/alarm.mp3");
+    audioTimeout.play().catch(() => {});
+  } catch (e) {}
+  triggerFireworks();
+  setTimeout(() => div.remove(), 4000);
+}
+
+/* ============================
+   VÒNG QUAY GỌI TÊN
+   ============================ */
+let wheelCanvas = null, wCtx = null, studentsForWheel = [];
+let startAngle = 0, arc = 0, spinTimeout = null, isSpinning = false;
+let spinAngleStart = 0, spinTime = 0, spinTimeTotal = 0, audioSpin = null;
+
+function normalizeAngle(a) {
+  const TWO = Math.PI * 2;
+  return ((a % TWO) + TWO) % TWO;
+}
+
+function openWheel() {
+  if (!studentsData || studentsData.length === 0) {
+    showToast("Vui lòng chọn lớp trước!", "warn");
+    return;
+  }
+  studentsForWheel = studentsData.map(r => String(r[1] ?? ""));
+  arc = (Math.PI * 2) / studentsForWheel.length;
+  document.getElementById("wheelPopup").style.display = "flex";
+  document.getElementById("winnerPopup").style.display = "none";
+  wheelCanvas = document.getElementById("wheelCanvas");
+  wCtx = wheelCanvas.getContext("2d");
+  drawWheel();
+  wheelCanvas.onclick = () => { if (!isSpinning) spinWheel(); };
+}
+
+function closeWheel() {
+  document.getElementById("wheelPopup").style.display = "none";
+  document.getElementById("winnerPopup").style.display = "none";
+  clearTimeout(spinTimeout);
+  spinTimeout = null;
+  isSpinning = false;
+  document.getElementById("spinBtn").disabled = false;
+  if (audioSpin) { audioSpin.pause(); audioSpin.currentTime = 0; }
+}
+
 function drawWheel() {
+  if (!wCtx || studentsForWheel.length === 0) return;
   const cx = 300, cy = 300;
-  const outsideRadius = 280;
-  const insideRadius = 50;
-  const textRadius = 180;
+  const outsideRadius = 276;
+  const insideRadius = 46;
 
-  ctx.clearRect(0, 0, 600, 600);
+  wCtx.clearRect(0, 0, 600, 600);
 
   for (let i = 0; i < studentsForWheel.length; i++) {
     const angle = startAngle + i * arc;
+    const hue = (i * 360) / studentsForWheel.length;
+    wCtx.fillStyle = `hsl(${hue}, 74%, 46%)`;
+    wCtx.beginPath();
+    wCtx.arc(cx, cy, outsideRadius, angle, angle + arc, false);
+    wCtx.arc(cx, cy, insideRadius, angle + arc, angle, true);
+    wCtx.closePath();
+    wCtx.fill();
 
-    // tô màu lát
-    const hue = (i * 360 / studentsForWheel.length);
-    ctx.fillStyle = `hsl(${hue}, 80%, 60%)`;
-    ctx.beginPath();
-    ctx.arc(cx, cy, outsideRadius, angle, angle + arc, false);
-    ctx.arc(cx, cy, insideRadius, angle + arc, angle, true);
-    ctx.fill();
+    wCtx.strokeStyle = "rgba(255,255,255,0.55)";
+    wCtx.lineWidth = 2;
+    wCtx.stroke();
 
-    /* ===============================
-       VẼ TÊN THEO HƯỚNG TỪ TÂM RA
-       — Auto scale chữ theo độ dài —
-       =============================== */
     const name = studentsForWheel[i];
-    const maxFont = 19;        // cỡ chữ lớn nhất
-    let fontSize = maxFont;
-
-    // Thu nhỏ chữ nếu tên dài
+    let fontSize = 18;
     if (name.length > 10) fontSize = 15;
     if (name.length > 14) fontSize = 13;
     if (name.length > 18) fontSize = 11;
 
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(angle + arc / 2);
-
-    ctx.font = `bold ${fontSize}px Arial`;
-    ctx.fillStyle = "white";
-    ctx.textAlign = "left";
-
-    ctx.fillText(name, insideRadius + 20, 0);
-
-    ctx.restore();
+    wCtx.save();
+    wCtx.translate(cx, cy);
+    wCtx.rotate(angle + arc / 2);
+    wCtx.font = `700 ${fontSize}px Nunito, Arial, sans-serif`;
+    wCtx.fillStyle = "#ffffff";
+    wCtx.textAlign = "left";
+    wCtx.textBaseline = "middle";
+    wCtx.fillText(name, insideRadius + 16, 0);
+    wCtx.restore();
   }
 
-  // mũi tên chỉ
-  ctx.fillStyle = "#e53935";
-  ctx.beginPath();
-  ctx.moveTo(cx - 20, cy - outsideRadius - 20);
-  ctx.lineTo(cx + 20, cy - outsideRadius - 20);
-  ctx.lineTo(cx, cy - outsideRadius + 10);
-  ctx.closePath();
-  ctx.fill();
+  // Tâm tròn
+  wCtx.beginPath();
+  wCtx.arc(cx, cy, insideRadius, 0, Math.PI * 2);
+  wCtx.fillStyle = "#075985";
+  wCtx.fill();
+  wCtx.lineWidth = 4;
+  wCtx.strokeStyle = "#ffffff";
+  wCtx.stroke();
+
+  // Mũi tên chỉ ở đỉnh 12 giờ (angle = 3π/2)
+  wCtx.fillStyle = "#dc2626";
+  wCtx.strokeStyle = "#ffffff";
+  wCtx.lineWidth = 3;
+  wCtx.beginPath();
+  wCtx.moveTo(cx - 18, cy - outsideRadius - 18);
+  wCtx.lineTo(cx + 18, cy - outsideRadius - 18);
+  wCtx.lineTo(cx, cy - outsideRadius + 14);
+  wCtx.closePath();
+  wCtx.fill();
+  wCtx.stroke();
 }
 
 function spinWheel() {
-  if (!audioSpin) audioSpin = new Audio("sound/vongquay.mp3");
-  audioSpin.currentTime = 0; audioSpin.play();
-  spinAngleStart = Math.random() * 20 + 15; spinTime = 0; spinTimeTotal = 6000;
-  document.getElementById("winnerPopup").style.display = "none"; rotateWheel();
+  if (isSpinning || studentsForWheel.length === 0) return;
+  isSpinning = true;
+  document.getElementById("spinBtn").disabled = true;
+  try {
+    if (!audioSpin) audioSpin = new Audio("sound/vongquay.mp3");
+    audioSpin.currentTime = 0;
+    audioSpin.play().catch(() => {});
+  } catch (e) {}
+  spinAngleStart = Math.random() * 18 + 16;
+  spinTime = 0;
+  spinTimeTotal = 5500;
+  document.getElementById("winnerPopup").style.display = "none";
+  rotateWheel();
 }
+
 function rotateWheel() {
   const spinAngle = spinAngleStart - easeOut(spinTime, 0, spinAngleStart, spinTimeTotal);
-  startAngle += (spinAngle * Math.PI / 180); drawWheel();
-  spinTime += 30; if (spinTime >= spinTimeTotal) { stopRotateWheel(); return; }
+  startAngle = normalizeAngle(startAngle + (spinAngle * Math.PI) / 180);
+  drawWheel();
+  spinTime += 30;
+  if (spinTime >= spinTimeTotal) {
+    stopRotateWheel();
+    return;
+  }
   spinTimeout = setTimeout(rotateWheel, 30);
 }
+
 function stopRotateWheel() {
-  clearTimeout(spinTimeout); if (audioSpin) audioSpin.pause();
-  const degrees = startAngle * 180 / Math.PI + 90, arcd = arc * 180 / Math.PI;
-  const index = Math.floor((360 - (degrees % 360)) / arcd) % studentsForWheel.length;
+  clearTimeout(spinTimeout);
+  spinTimeout = null;
+  isSpinning = false;
+  document.getElementById("spinBtn").disabled = false;
+  if (audioSpin) { audioSpin.pause(); audioSpin.currentTime = 0; }
+
+  // Mũi tên nằm ở vị trí 12 giờ (3π/2 radian)
+  const pointerAngle = Math.PI * 1.5;
+  const relative = normalizeAngle(pointerAngle - startAngle);
+  const index = Math.floor(relative / arc) % studentsForWheel.length;
   const winner = studentsForWheel[index];
+
   const popup = document.getElementById("winnerPopup");
-  popup.textContent = "🎉 " + winner + " 🎉"; popup.style.display = "block"; triggerFireworks();
-  popup.onclick = () => { popup.style.display = "none"; };
+  popup.textContent = `🎉 ${winner} 🎉`;
+  popup.style.display = "block";
+  triggerFireworks();
 }
-function easeOut(t,b,c,d){const ts=(t/=d)*t;const tc=ts*t;return b+c*(tc+-3*ts+3*t);}
-let fireworksCanvas=document.getElementById("fireworksCanvas"),fCtx=fireworksCanvas.getContext("2d"),fireworks=[];
-function resizeFireworks(){fireworksCanvas.width=window.innerWidth;fireworksCanvas.height=window.innerHeight;}
-window.addEventListener("resize",resizeFireworks);resizeFireworks();
-function createFirework(x,y){const colors=["#ff5252","#ffca28","#69f0ae","#40c4ff","#ea80fc"];
-  for(let i=0;i<30;i++){fireworks.push({x:x,y:y,radius:Math.random()*3+2,color:colors[Math.floor(Math.random()*colors.length)],
-  angle:Math.random()*Math.PI*2,speed:Math.random()*4+2,life:100});}}
-function drawFireworks(){fCtx.clearRect(0,0,fireworksCanvas.width,fireworksCanvas.height);
-  for(let i=fireworks.length-1;i>=0;i--){const f=fireworks[i];f.x+=Math.cos(f.angle)*f.speed;f.y+=Math.sin(f.angle)*f.speed;
-  f.speed*=0.98;f.life-=2;fCtx.beginPath();fCtx.arc(f.x,f.y,f.radius,0,Math.PI*2);fCtx.fillStyle=f.color;fCtx.fill();
-  if(f.life<=0)fireworks.splice(i,1);}requestAnimationFrame(drawFireworks);}drawFireworks();
-function triggerFireworks(){const cx=window.innerWidth/2,cy=window.innerHeight/2;
-  for(let i=0;i<5;i++){setTimeout(()=>createFirework(cx,cy),i*200);}}
-  
-  
-  
-  // GLOBAL: lưu instance chart của popup để destroy khi mở lại
-	let studentChartInstance = null;
 
-	// Mở popup chi tiết học sinh theo id (stt)
-	function openStudentPopup(id) {
-	  if (!studentsData || studentsData.length === 0) return;
-	  // tìm row theo id (so sánh string trimmed)
-	  const idx = studentsData.findIndex(r => String(r[0]).trim() === String(id).trim());
-	  if (idx === -1) { alert("Không tìm thấy học sinh"); return; }
+function easeOut(t, b, c, d) {
+  const ts = (t /= d) * t;
+  const tc = ts * t;
+  return b + c * (tc + -3 * ts + 3 * t);
+}
 
-	  const row = studentsData[idx];
-	  const name = row[1];
-	  const clas = currentClass || "";
-	  // Thu thập điểm từ Tuần 1 đến currentWeek (nếu sheet chứa ít cột hơn, sẽ fill 0)
-	  const weekCount = Math.min(currentWeek, row.length - 3 + 1); // cột 2..(n-2) là tuần, cuối cùng là tổng
-	  const scores = [];
-	  const labels = [];
-	  for (let w = 1; w <= currentWeek; w++) {
-		const colIdx = 2 + (w - 1);
-		const val = (row[colIdx] !== undefined && row[colIdx] !== "") ? Number(row[colIdx]) : 0;
-		scores.push(val);
-		labels.push("W" + w);
-	  }
+/* ============================
+   CHI TIẾT HỌC SINH
+   ============================ */
+function openStudentPopup(id) {
+  if (!studentsData || studentsData.length === 0) return;
+  const idx = studentsData.findIndex(r => String(r[0]).trim() === String(id).trim());
+  if (idx === -1) { showToast("Không tìm thấy học sinh!", "warn"); return; }
 
-	  // Hiển thị meta
-	  document.getElementById("stuNameTitle").textContent = name;
-	  document.getElementById("stuMetaId").textContent = "Mã: " + id;
-	  document.getElementById("stuMetaClass").textContent = "Lớp: " + clas;
-	  document.getElementById("stuToWeek").textContent = currentWeek;
+  const row = studentsData[idx];
+  const name = String(row[1] ?? "");
+  const clas = currentClass || "";
+  const scores = [];
+  const labels = [];
+  for (let w = 1; w <= currentWeek; w++) {
+    const colIdx = 2 + (w - 1);
+    const val = (row[colIdx] !== undefined && row[colIdx] !== "") ? Number(row[colIdx]) : 0;
+    scores.push(val);
+    labels.push("T" + w);
+  }
 
-	  // Avatar lớn: thử load ảnh giống như avatar nhỏ
-	  const avatarWrap = document.getElementById("stuAvatarLarge");
-	  avatarWrap.innerHTML = ""; // clear
-	  const img = document.createElement("img");
-	  img.alt = name;
-	  img.style.display = "none";
-	  const initialsDiv = document.createElement("div");
-	  initialsDiv.className = "initials";
-	  initialsDiv.style.background = randomColorForName(name);
-	  initialsDiv.textContent = initials(name);
+  document.getElementById("stuNameTitle").textContent = name;
+  document.getElementById("stuMetaId").textContent = "Mã: " + id;
+  document.getElementById("stuMetaClass").textContent = "Lớp: " + clas;
+  document.getElementById("stuToWeek").textContent = currentWeek;
 
-	  const candidates = avatarSrcCandidates(currentClass, id);
-	  let at = 0;
-	  function tryImg() {
-		if (at >= candidates.length) {
-		  if (!avatarWrap.contains(initialsDiv)) avatarWrap.appendChild(initialsDiv);
-		  return;
-		}
-		const src = candidates[at++];
-		img.src = src;
-		img.onload = function() {
-		  img.style.display = "block";
-		  if (avatarWrap.contains(initialsDiv)) avatarWrap.removeChild(initialsDiv);
-		  if (!avatarWrap.contains(img)) avatarWrap.appendChild(img);
-		};
-		img.onerror = function() {
-		  img.onload = img.onerror = null;
-		  tryImg();
-		};
-	  }
-	  tryImg();
+  attachAvatarWithFallback(document.getElementById("stuAvatarLarge"), currentClass, id, name);
 
-	  // Tính trung bình và nhận xét
-	  const avg = (scores.reduce((a,b)=>a+b,0)) / (scores.length || 1);
-	  document.getElementById("stuAvg").textContent = avg.toFixed(2);
+  const avg = scores.reduce((a, b) => a + b, 0) / (scores.length || 1);
+  document.getElementById("stuAvg").textContent = avg.toFixed(2);
+  document.getElementById("stuRemark").textContent = generateRemark(scores);
 
-	  const remark = generateRemark(scores);
-	  document.getElementById("stuRemark").textContent = remark;
+  const ctx = document.getElementById("stuChart").getContext("2d");
+  if (studentChartInstance) studentChartInstance.destroy();
 
-	  // Vẽ biểu đồ (destroy trước nếu có)
-	  const ctx = document.getElementById("stuChart").getContext("2d");
-	  if (studentChartInstance) studentChartInstance.destroy();
+  studentChartInstance = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [{
+        label: "Điểm tuần",
+        data: scores,
+        borderColor: "#0284c7",
+        backgroundColor: "rgba(56, 189, 248, 0.22)",
+        fill: true,
+        tension: 0.25,
+        pointRadius: 5,
+        borderWidth: 2.5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: { beginAtZero: true, ticks: { precision: 0 } }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => `Điểm: ${c.raw}` } }
+      }
+    }
+  });
 
-	  studentChartInstance = new Chart(ctx, {
-		type: 'line',
-		data: {
-		  labels: labels,
-		  datasets: [{
-			label: 'Điểm tuần',
-			data: scores,
-			fill: true,
-			tension: 0.25,
-			pointRadius: 6,
-			borderWidth: 2
-		  }]
-		},
-		options: {
-		  responsive: true,
-		  maintainAspectRatio: false,
-		  scales: {
-			y: {
-			  beginAtZero: true,
-			  ticks: { precision: 0 }
-			}
-		  },
-		  plugins: {
-			legend: { display: false },
-			tooltip: {
-			  callbacks: {
-				label: ctx => `Điểm: ${ctx.raw}`
-			  }
-			}
-		  }
-		}
-	  });
+  document.getElementById("studentOverlay").style.display = "flex";
+}
 
-	  // Hiển thị popup
-	  document.getElementById("studentOverlay").style.display = "flex";
-	}
+function closeStudentPopup() {
+  stopCamera();
+  document.getElementById("studentOverlay").style.display = "none";
+  if (studentChartInstance) {
+    studentChartInstance.destroy();
+    studentChartInstance = null;
+  }
+}
 
-	// Đóng popup
-	function closeStudentPopup() {
-	  document.getElementById("studentOverlay").style.display = "none";
-	  if (studentChartInstance) { studentChartInstance.destroy(); studentChartInstance = null; }
-	}
+function generateRemark(scores) {
+  if (!scores || scores.length === 0) return "Chưa có dữ liệu điểm.";
+  const sum = scores.reduce((a, b) => a + b, 0);
+  const avg = sum / scores.length;
+  const n = scores.length;
+  let sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (let i = 0; i < n; i++) {
+    const x = i + 1;
+    const y = scores[i];
+    sx += x; sy += y; sxx += x * x; sxy += x * y;
+  }
+  const denom = (n * sxx - sx * sx) || 1;
+  const slope = (n * sxy - sx * sy) / denom;
 
-	// Sinh nhận xét ngắn dựa trên trung bình + xu hướng
-	function generateRemark(scores) {
-	  if (!scores || scores.length === 0) return "Chưa có dữ liệu điểm.";
-	  // Tính trung bình
-	  const sum = scores.reduce((a,b)=>a+b,0);
-	  const avg = sum / scores.length;
+  let level = "";
+  if (avg >= 8) level = "Rất tốt";
+  else if (avg >= 6.5) level = "Tốt";
+  else if (avg >= 5) level = "Trung bình";
+  else level = "Cần cố gắng";
 
-	  // Tính xu hướng đơn giản bằng cách lấy độ dốc tuyến tính (least squares)
-	  const n = scores.length;
-	  let sx = 0, sy = 0, sxx = 0, sxy = 0;
-	  for (let i=0;i<n;i++){
-		const x = i+1;
-		const y = scores[i];
-		sx += x; sy += y; sxx += x*x; sxy += x*y;
-	  }
-	  const denom = (n*sxx - sx*sx) || 1;
-	  const slope = (n*sxy - sx*sy) / denom; // slope >0 => tăng
+  let trend = "";
+  if (slope > 0.12) trend = "điểm có xu hướng tăng rõ rệt";
+  else if (slope > 0.03) trend = "xu hướng tăng nhẹ";
+  else if (slope < -0.12) trend = "xu hướng giảm rõ rệt";
+  else if (slope < -0.03) trend = "xu hướng giảm nhẹ";
+  else trend = "tương đối ổn định";
 
-	  // Phân loại mức điểm
-	  let level = "";
-	  if (avg >= 8) level = "Rất tốt";
-	  else if (avg >= 6.5) level = "Tốt";
-	  else if (avg >= 5) level = "Trung bình";
-	  else level = "Cần cố gắng";
+  return `${level}: điểm trung bình ${avg.toFixed(1)} — ${trend}.`;
+}
 
-	  // Xu hướng
-	  let trend = "";
-	  if (slope > 0.12) trend = "điểm có xu hướng tăng rõ rệt";
-	  else if (slope > 0.03) trend = "xu hướng tăng nhẹ";
-	  else if (slope < -0.12) trend = "xu hướng giảm rõ rệt";
-	  else if (slope < -0.03) trend = "xu hướng giảm nhẹ";
-	  else trend = "tương đối ổn định";
+/* ============================
+   CAMERA CHỤP ẢNH (crop vuông chuẩn)
+   ============================ */
+let stream = null;
+let currentPhotoName = "avatar.jpg";
 
-	  // Tạo câu nhận xét ngắn
-	  const remark = `${level}: điểm trung bình ${avg.toFixed(1)} — ${trend}.`;
-	  return remark;
-	}
+async function toggleCamera() {
+  const area = document.getElementById("cameraArea");
+  const video = document.getElementById("webcamVideo");
+  const btn = document.getElementById("btnToggleCam");
 
-	let stream = null;
-	let currentPhotoName = "avatar.jpg";
+  if (area.style.display === "none") {
+    try {
+      const currentId = document.getElementById("stuMetaId").textContent.replace("Mã: ", "").trim();
+      currentPhotoName = `${currentId}.jpg`;
+      stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 400 }, height: { ideal: 400 } } });
+      video.srcObject = stream;
+      area.style.display = "block";
+      btn.textContent = "✖ Đóng Camera";
+    } catch (err) {
+      showToast("Không thể truy cập Webcam: " + err.message, "error");
+    }
+  } else {
+    stopCamera();
+  }
+}
 
-	// Hàm bật/tắt camera
-	async function toggleCamera() {
-	  const area = document.getElementById('cameraArea');
-	  const video = document.getElementById('webcamVideo');
-	  const btn = document.getElementById('btnToggleCam');
+function stopCamera() {
+  const video = document.getElementById("webcamVideo");
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+  if (video) video.srcObject = null;
+  document.getElementById("cameraArea").style.display = "none";
+  document.getElementById("btnToggleCam").textContent = "📷 Thay đổi ảnh";
+}
 
-	  if (area.style.display === 'none') {
-		try {
-		  // Lấy tên file cũ từ ID học sinh đang chọn
-		  const currentId = document.getElementById("stuMetaId").textContent.replace("Mã: ", "").trim();
-		  currentPhotoName = `${currentId}.jpg`; 
+function takePhoto() {
+  const video = document.getElementById("webcamVideo");
+  const canvas = document.getElementById("captureCanvas");
+  const cCtx = canvas.getContext("2d");
 
-		  stream = await navigator.mediaDevices.getUserMedia({ video: { width: 400, height: 400 } });
-		  video.srcObject = stream;
-		  area.style.display = 'block';
-		  btn.textContent = "✖ Đóng Camera";
-		} catch (err) {
-		  alert("Không thể truy cập Webcam: " + err.message);
-		}
-	  } else {
-		stopCamera();
-	  }
-	}
+  // Crop giữa hình vuông để ảnh không bị méo khi webcam là 16:9 / 4:3
+  const vw = video.videoWidth || 200;
+  const vh = video.videoHeight || 200;
+  const side = Math.min(vw, vh);
+  const sx = (vw - side) / 2;
+  const sy = (vh - side) / 2;
+  cCtx.drawImage(video, sx, sy, side, side, 0, 0, 200, 200);
 
-	function stopCamera() {
-	  if (stream) {
-		stream.getTracks().forEach(track => track.stop());
-	  }
-	  document.getElementById('cameraArea').style.display = 'none';
-	  document.getElementById('btnToggleCam').textContent = "📷 Thay đổi ảnh";
-	}
+  const link = document.createElement("a");
+  link.download = currentPhotoName;
+  link.href = canvas.toDataURL("image/jpeg", 0.9);
+  link.click();
 
-	// Hàm chụp ảnh và tải về máy
-	function takePhoto() {
-	  const video = document.getElementById('webcamVideo');
-	  const canvas = document.getElementById('captureCanvas');
-	  const ctx = canvas.getContext('2d');
+  showToast(`Đã lưu ${currentPhotoName}! Vui lòng chép đè vào thư mục ảnh lớp.`, "success", 3600);
+  stopCamera();
+}
 
-	  // Vẽ ảnh từ video lên canvas với kích thước 200x200
-	  ctx.drawImage(video, 0, 0, 200, 200);
-
-	  // Chuyển canvas thành file để tải về
-	  const link = document.createElement('a');
-	  link.download = currentPhotoName;
-	  link.href = canvas.toDataURL('image/jpeg', 0.9);
-	  link.click();
-	  
-	  alert("Đã chụp! Vui lòng lưu đè vào thư mục ảnh của lớp.");
-	  stopCamera();
-	}
-
-	// Chỉnh sửa thêm vào hàm closeStudentPopup có sẵn để tự tắt cam khi đóng popup
-	const oldClosePopup = closeStudentPopup;
-	closeStudentPopup = function() {
-	  stopCamera();
-	  oldClosePopup();
-	};
+/* ============================
+   ĐÓNG POPUP BẰNG PHÍM ESC
+   ============================ */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (document.getElementById("winnerPopup").style.display === "block") {
+    document.getElementById("winnerPopup").style.display = "none";
+    return;
+  }
+  if (document.getElementById("wheelPopup").style.display === "flex") closeWheel();
+  if (document.getElementById("rankingOverlay").style.display === "flex") closeRanking();
+  if (document.getElementById("timerPopup").style.display === "flex") closeTimer();
+  if (document.getElementById("studentOverlay").style.display === "flex") closeStudentPopup();
+  toggleFab(false);
+});
 </script>
 </body>
 </html>
